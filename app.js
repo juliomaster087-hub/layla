@@ -216,8 +216,26 @@ import { officialExamSources } from "./src/data/source-catalog.js";
       link.href = source.sourceUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "Consultar fonte oficial";
+      link.textContent = "Consultar página oficial";
       card.append(title, detail, link);
+      const documentLinks = [
+        ["examUrl", "Abrir caderno de prova"],
+        ["answerKeyUrl", "Abrir gabarito"],
+        ["examAUrl", "Abrir prova A (manhã)"],
+        ["answerKeyAUrl", "Abrir gabarito A"],
+        ["examBUrl", "Abrir prova B (tarde)"],
+        ["answerKeyBUrl", "Abrir gabarito B"]
+      ];
+      documentLinks.forEach(([field, label]) => {
+        if (!source[field]) return;
+        const documentLink = document.createElement("a");
+        documentLink.href = source[field];
+        documentLink.target = "_blank";
+        documentLink.rel = "noopener noreferrer";
+        documentLink.textContent = label;
+        documentLink.className = "past-source-document-link";
+        card.append(documentLink);
+      });
       pastExamCatalog.append(card);
     });
   }
