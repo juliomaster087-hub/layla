@@ -26,3 +26,12 @@ A LAYLA pode ser utilizada por adolescentes. Privacidade e proteção precisam o
 - Aplicar limites de requisição e tratamento de erros.
 - Não registrar conteúdo pessoal desnecessário em logs.
 - Se um serviço externo ficar indisponível ou atingir cota, desativar a função afetada com mensagem clara; não trocar automaticamente para serviço pago.
+
+## Documentos públicos de transparência (minutas)
+- `/privacidade.html`: política de privacidade.
+- `/cookies.html`: política de cookies e armazenamento local.
+- `/termos.html`: termos de uso.
+
+A versão publicada atualmente usa `localStorage` para `layla-theme`, `layla-demo-goal` e `layla-simulation-history`; não possui cadastro, autenticação, analytics ou sincronização em nuvem. O site solicita fontes ao Google Fonts e é servido pelo Cloudflare Pages, portanto as requisições a esses fornecedores podem envolver dados técnicos. A lista real de cookies deve ser inspecionada no navegador antes do lançamento.
+
+**Pendência obrigatória antes de cadastro/lançamento definitivo:** identificar o controlador/responsável legal pelo projeto, publicar um canal de contato para titulares, verificar todos os fornecedores e dados efetivamente tratados, avaliar o tratamento de dados de menores e obter revisão jurídica adequada. Os textos públicos estão identificados como minutas preliminares e não constituem garantia de conformidade.
