@@ -37,3 +37,40 @@ A próxima seleção de provedor precisa de uma revisão documentada dos termos 
 - Não enviar dados pessoais de candidatos; usar apenas documentos públicos e material permitido.
 - Não disponibilizar PDFs originais publicamente.
 - Segredos, quando houver provedor compatível e autorizado, ficam somente em secret do backend.
+
+
+## Fontes oficiais localizadas — catálogo inicial
+
+Pesquisa inicial realizada em 12/12/2026. Os registros também estão em `src/data/source-catalog.js`.
+
+| Trilha | Ano/edição | Fonte oficial |
+|---|---|---|
+| ETEC | 2025.1 | https://vestibulinho.etec.sp.gov.br/provas-gabaritos/2025-1sem.asp?m=1 |
+| ETEC | 2025.2 | https://vestibulinho.etec.sp.gov.br/wp-content/uploads/2025/07/VESTIBULINHO.pdf |
+| ETEC | 2024.1 | https://vestibulinho.etec.sp.gov.br/provas-gabaritos/2024-1sem.asp |
+| ETEC | 2024.2 | https://vestibulinho.etec.sp.gov.br/provas-gabaritos/2024-2sem.asp |
+| ETEC | 2023 | https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2023 |
+| IFSP | 2025.1 | https://processoseletivo.ifsp.edu.br/cursos-tecnicos-2025-1/ |
+| IFSP | 2025.2 | https://www.ifsp.edu.br/processos-seletivos/90-processos-seletivos/467-processo-seletivo-cursos-tecnicos |
+| IFSP | 2024.1 | https://processoseletivo.ifsp.edu.br/cursos-tecnicos-2024-1/ |
+| IFSP | 2023.1 integrado | https://processoseletivo.ifsp.edu.br/tecnico-integrado-2023-1/todos-documentos/ |
+| ENEM | 2025 | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025 |
+| ENEM | 2024 | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024 |
+| ENEM | 2023 | https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023 |
+
+### Limites desta primeira coleta
+
+- São referências oficiais catalogadas, não arquivos baixados e armazenados no repositório.
+- No IFSP, os processos de 2023/2024/2025 possuem páginas de documentos; a identificação de cada caderno e gabarito deve ser confirmada individualmente.
+- No ENEM, há diferentes dias, cores, aplicações e versões acessíveis; cada combinação deve ser registrada separadamente antes de processar.
+- Para a ETEC, há edições semestrais e modalidades distintas; o acervo deve priorizar o vestibulinho regular de Ensino Técnico e evitar misturar vagas remanescentes e especializações.
+- Nenhum conteúdo foi marcado como autorizado para redistribuição. O catálogo serve para rastrear a origem e organizar a análise, não para presumir licença.
+- O arquivo original de cada prova deve ser obtido de sua página oficial e mantido em armazenamento privado, se e quando houver base para isso.
+
+### Próxima sequência de curadoria
+
+1. Resolver links diretos de cada caderno e gabarito e conferir se correspondem à edição correta.
+2. Registrar metadados por caderno (tipo/cor, dia, aplicação, idioma/acessibilidade, número de questões e páginas).
+3. Conferir os gabaritos oficiais, incluindo retificações e anulações.
+4. Verificar direitos e condições de uso antes de extrair ou republicar enunciados, imagens e textos-base.
+5. Processar apenas documentos e dados cujo tratamento esteja autorizado; manter revisão humana pendente até validação.
