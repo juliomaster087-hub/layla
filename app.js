@@ -2,6 +2,7 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
 import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
 import { questionBank } from "./src/data/question-bank.js";
 import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
+import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -156,6 +157,50 @@ import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core
   knowledgeSearch.addEventListener("input", renderKnowledge);
   renderKnowledgeSubjects();
   renderKnowledge();
+
+  // Acervo de provas: exibe apenas metadados e status de curadoria.
+  const pastExamCatalog = $("#pastExamCatalog");
+  function renderPastExamCatalog() {
+    if (!pastExamCatalog) return;
+    pastExamCatalog.replaceChildren();
+    const exams = listPastExams({ examTrack: "ETEC" });
+    if (!exams.length) {
+      const empty = document.createElement("article");
+      empty.className = "panel empty-state";
+      empty.textContent = "Nenhuma prova catalogada ainda.";
+      pastExamCatalog.append(empty);
+      return;
+    }
+    exams.forEach((exam) => {
+      const stats = getPastExamStats(exam.id);
+      const card = document.createElement("article");
+      card.className = "panel past-exam-card";
+      const top = document.createElement("div");
+      top.className = "past-exam-top";
+      const title = document.createElement("h3");
+      title.textContent = exam.institution + " · " + exam.edition;
+      const track = document.createElement("span");
+      track.className = "past-exam-tag";
+      track.textContent = exam.process;
+      top.append(title, track);
+      const details = document.createElement("p");
+      details.textContent = "Aplicação: " + new Date(exam.applicationDate + "T12:00:00").toLocaleDateString("pt-BR") + " · " + stats.questions + " questões catalogadas · " + stats.answersRecorded + " respostas registradas.";
+      const status = document.createElement("ul");
+      status.className = "past-exam-status";
+      [
+        "Análise pedagógica: " + stats.classified + "/" + stats.questions + " questões revisadas",
+        "Processamento por IA: " + (exam.processing.aiClassification === "pending" ? "não realizado" : exam.processing.aiClassification),
+        "Direitos de reprodução: " + (stats.rightsStatus === "not_verified" ? "não verificados" : stats.rightsStatus)
+      ].forEach((label) => {
+        const item = document.createElement("li");
+        item.textContent = label;
+        status.append(item);
+      });
+      card.append(top, details, status);
+      pastExamCatalog.append(card);
+    });
+  }
+  renderPastExamCatalog();
 
   const today = new Date();
   $("#todayLabel").textContent = today.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
