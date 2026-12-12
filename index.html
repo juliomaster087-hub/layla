@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="LAYLA — educação gratuita e preparação inteligente para ENEM, ETEC e Institutos Federais.">
+  <title>LAYLA — Seu futuro começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="LAYLA início">
+        <span class="brand-mark">L</span><span>LAYLA<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-label">ESPAÇO DE ESTUDOS</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="inicio"><span class="nav-icon">⌂</span> Visão geral</button>
+        <button class="nav-item" data-view="plano"><span class="nav-icon">▦</span> Meu plano</button>
+        <button class="nav-item" data-view="simulados"><span class="nav-icon">◷</span> Simulados</button>
+        <button class="nav-item" data-view="desempenho"><span class="nav-icon">↗</span> Desempenho</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✳</span><strong>Um passo de cada vez.</strong><p>Consistência também é uma conquista.</p></div>
+        <div class="sidebar-foot">LAYLA · VERSÃO INICIAL</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuButton" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb">Área do estudante <span>/</span> <strong id="crumb">Visão geral</strong></div>
+        <div class="top-actions">
+          <span class="free-pill"><span></span> 100% gratuito</span>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☼</button>
+          <div class="avatar" aria-label="Perfil de demonstração">E</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><div class="eyebrow">SEGUNDA-FEIRA · NOVO COMEÇO</div><h1 id="pageTitle">Seu futuro começa <span>com um passo.</span></h1><p class="subheading">Organize seus estudos, acompanhe sua evolução e chegue mais confiante à prova.</p></div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-star">✦</div><div class="art-core">L</div></div>
+        </div>
+
+        <div class="view-panel" id="view-inicio">
+          <div class="section-heading"><div><h2>Seu espaço de aprendizagem</h2><p>Uma rotina possível, feita para você.</p></div><span class="date-chip" id="todayLabel">Sua jornada</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▦</span><span class="stat-caption">Objetivo</span></div><strong id="goalStat">ENEM 2027</strong><small>Seu foco atual</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">◷</span><span class="stat-caption">Rotina</span></div><strong id="routineStat">5 dias/semana</strong><small>Ritmo de estudos</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">↗</span><span class="stat-caption">Progresso</span></div><strong id="progressStat">Começando</strong><small>Seu histórico será salvo na sua conta</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel goal-panel">
+              <div class="panel-heading"><div><span class="eyebrow">PERSONALIZE SUA JORNADA</span><h3>Qual é o seu objetivo?</h3></div><span class="panel-symbol">✳</span></div>
+              <p class="panel-copy">Escolha sua prova para montarmos uma experiência de estudos mais direcionada.</p>
+              <div class="exam-options" role="group" aria-label="Escolha sua prova">
+                <button class="exam-option selected" data-exam="ENEM 2027"><span class="exam-logo enem">EN</span><span><strong>ENEM</strong><small>Exame Nacional</small></span><span class="radio-dot"></span></button>
+                <button class="exam-option" data-exam="ETEC"><span class="exam-logo etec">ET</span><span><strong>ETEC</strong><small>Vestibulinho</small></span><span class="radio-dot"></span></button>
+                <button class="exam-option" data-exam="Instituto Federal"><span class="exam-logo if">IF</span><span><strong>Instituto Federal</strong><small>Processos seletivos</small></span><span class="radio-dot"></span></button>
+              </div>
+              <div class="form-row"><label for="studyDays">Quantos dias por semana você pode estudar?</label><select id="studyDays"><option value="3">3 dias</option><option value="4">4 dias</option><option value="5" selected>5 dias</option><option value="6">6 dias</option><option value="7">Todos os dias</option></select></div>
+              <div class="form-row"><label for="studyTime">Quanto tempo por dia?</label><select id="studyTime"><option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="90">1h30</option><option value="120">2 horas</option><option value="180">3 horas</option></select></div>
+              <button class="primary-button" id="saveGoal">Salvar meu objetivo <span>→</span></button>
+              <p class="micro-note" id="goalFeedback" aria-live="polite">Você poderá ajustar sua rotina quando quiser.</p>
+            </article>
+
+            <article class="panel week-panel">
+              <div class="panel-heading"><div><span class="eyebrow">SUA SEMANA</span><h3>Plano de estudos</h3></div><span class="week-tag">Exemplo</span></div>
+              <div class="week-progress"><div><strong>Uma rotina que cabe no seu dia.</strong><span>O plano será personalizado após configurar seu objetivo.</span></div><div class="progress-ring">0%</div></div>
+              <div class="task-list">
+                <div class="task-row"><span class="task-check">✓</span><span><strong>Português</strong><small>Interpretação de texto · 30 min</small></span><span class="task-day">SEG</span></div>
+                <div class="task-row"><span class="task-check">○</span><span><strong>Matemática</strong><small>Razão e proporção · 30 min</small></span><span class="task-day">TER</span></div>
+                <div class="task-row"><span class="task-check">○</span><span><strong>Ciências da Natureza</strong><small>Revisão guiada · 30 min</small></span><span class="task-day">QUA</span></div>
+                <div class="task-row"><span class="task-check">○</span><span><strong>Revisão da semana</strong><small>Questões e anotações · 30 min</small></span><span class="task-day">SEX</span></div>
+              </div>
+              <button class="text-button" data-goto="plano">Ver meu plano completo <span>→</span></button>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel sim-panel"><div class="sim-icon">◷</div><div><span class="eyebrow">TODA SEMANA</span><h3>Seu próximo simulado</h3><p>Treine no seu ritmo e descubra o que já aprendeu e o que merece mais atenção.</p><button class="secondary-button" data-goto="simulados">Conhecer os simulados <span>→</span></button></div><div class="sim-decoration">✦</div></article>
+            <article class="panel tutor-panel"><div class="tutor-icon">✳</div><div><span class="eyebrow">APRENDER SEM MEDO DE PERGUNTAR</span><h3>Uma ajuda para entender</h3><p>A área de tutoria inteligente está nos planos da LAYLA. Ela explicará conteúdos e ajudará a revisar seus erros.</p><span class="coming-soon">EM DESENVOLVIMENTO</span></div></article>
+          </div>
+        </div>
+
+        <div class="view-panel hidden" id="view-plano"><div class="section-heading"><div><h2>Meu plano de estudos</h2><p>Uma organização inicial para manter constância sem sobrecarregar sua semana.</p></div></div><div class="panel"><div class="empty-state"><div class="empty-illustration">▦</div><h3>Seu plano personalizado está a caminho</h3><p>Escolha sua prova, seus dias e seu tempo disponível na visão geral. A LAYLA poderá então montar uma rotina ajustada ao seu objetivo.</p><button class="primary-button" data-goto="inicio">Configurar minha rotina →</button></div></div></div>
+
+        <div class="view-panel hidden" id="view-simulados"><div class="section-heading"><div><h2>Simulados semanais</h2><p>Pratique com questões organizadas por prova e acompanhe sua evolução.</p></div></div><div class="panel"><div class="simulator-intro"><div class="simulator-icon">◷</div><div><span class="eyebrow">TREINO NO SEU RITMO</span><h3>Prepare-se para o dia da prova</h3><p>Na versão completa, você poderá escolher a quantidade de questões e receber um relatório por matéria, com revisão dos erros.</p></div></div><div class="form-row"><label for="questionCount">Quantidade de questões para o simulado</label><select id="questionCount"><option value="10">10 questões · rápido</option><option value="20" selected>20 questões · prática</option><option value="45">45 questões</option><option value="90">90 questões</option><option value="180">180 questões · modelo ENEM</option></select></div><div class="notice"><strong>Banco de questões em preparação</strong><p>As provas e questões só serão incluídas quando houver autorização adequada para uso. Assim, a plataforma poderá oferecer conteúdo confiável e respeitar os direitos autorais.</p></div><button class="primary-button" id="simulationInfo">Entendi <span>→</span></button><p class="micro-note" id="simulationFeedback" aria-live="polite"></p></div></div>
+
+        <div class="view-panel hidden" id="view-desempenho"><div class="section-heading"><div><h2>Meu desempenho</h2><p>Seus resultados vão ajudar a descobrir onde concentrar os próximos estudos.</p></div></div><div class="stats-grid"><article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="stat-caption">Questões respondidas</span></div><strong>—</strong><small>Aguardando seu primeiro simulado</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon green">%</span><span class="stat-caption">Taxa de acertos</span></div><strong>—</strong><small>Seu resultado aparecerá aqui</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon violet">↗</span><span class="stat-caption">Evolução</span></div><strong>—</strong><small>Compare seus simulados</small></article></div><div class="panel"><div class="empty-state"><div class="empty-illustration">↗</div><h3>Sua evolução começa com a primeira tentativa</h3><p>Depois de realizar simulados, você verá seus acertos, matérias fortes, pontos de atenção e recomendações de revisão.</p></div></div></div>
+
+        <footer class="footer"><span>LAYLA<span class="brand-dot">.</span> Educação gratuita. Oportunidades para todos.</span><span>Protótipo em desenvolvimento · 2026</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
