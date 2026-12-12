@@ -2,41 +2,56 @@
 
 **Educação gratuita. Tecnologia inteligente. Oportunidades para todos.**
 
-A LAYLA é um projeto de plataforma educacional gratuita, pensado para apoiar estudantes de todo o Brasil na preparação para o ENEM, Vestibulinhos ETEC e processos seletivos dos Institutos Federais.
+A LAYLA é uma plataforma educacional gratuita, com foco em estudantes de todo o Brasil que se preparam para o ENEM, Vestibulinhos ETEC e processos seletivos dos Institutos Federais.
 
-## Visão do produto
+## Objetivo da primeira versão
 
-- Experiência responsiva, com prioridade para celulares.
-- Tema escuro e claro.
-- Escolha do exame e configuração de rotina semanal.
-- Plano de estudos personalizado.
-- Simulados semanais com questões variadas e sem repetição por estudante, quando o banco de questões estiver implementado.
-- Relatórios de acertos, dificuldades e evolução.
-- Tutoria com inteligência artificial para explicar conteúdos e apoiar revisões.
-- Login Google e sincronização segura do progresso, em etapas futuras.
+Entregar uma experiência pública, responsiva e útil para estudar, começando por:
+
+- Apresentação da plataforma e navegação adaptada a celulares.
+- Escolha do exame e configuração de disponibilidade semanal.
+- Plano de estudos inicial e editável.
+- Simulados com questões de autoria própria ou com licença/autorização verificada.
+- Correção, explicação, revisão de erros e histórico de desempenho.
+- Estrutura preparada para login Google, sincronização e tutoria inteligente, ativadas somente depois de testes de segurança, privacidade e viabilidade gratuita.
 
 ## Estado atual
 
-O repositório contém o primeiro protótipo navegável da interface:
+O repositório contém um protótipo navegável:
 
-- `index.html`: estrutura das telas.
-- `styles.css`: identidade visual responsiva e temas.
-- `app.js`: navegação, alternância de tema e preferências locais de demonstração.
+- `index.html`: interface principal.
+- `styles.css`: estilos e temas claro/escuro.
+- `app.js`: navegação e preferências locais de demonstração.
 
-**Importante:** este protótipo ainda não possui autenticação real, banco de dados, simulados funcionais ou integração com IA. As preferências são armazenadas apenas no navegador do dispositivo. Não insira dados pessoais ou sensíveis nesta versão.
+O protótipo **não** oferece ainda autenticação real, sincronização entre dispositivos, banco de questões funcional ou IA. Não use dados pessoais reais na demonstração.
 
-## Próximas etapas
+## Princípios do projeto
 
-1. Validar a interface em dispositivos móveis.
-2. Definir arquitetura de autenticação e armazenamento com serviços gratuitos, sem ativar cobrança.
-3. Implementar perfis e sincronização de progresso.
-4. Criar um banco de questões com origem e licença verificadas. Acesso público a uma prova não significa automaticamente autorização para redistribuir suas questões.
-5. Implementar seleção determinística de questões e histórico para evitar repetições.
-6. Integrar tutoria e análise de desempenho com limites de uso e controles de privacidade adequados à LGPD, inclusive para estudantes menores de idade.
+1. **Gratuidade:** não habilitar cobrança, plano pago ou cartão como requisito. Se uma cota gratuita acabar, o recurso deve pausar ou informar indisponibilidade, nunca gerar cobrança surpresa.
+2. **Privacidade desde o início:** coletar o mínimo de dados, proteger contas e considerar a LGPD e o fato de que parte do público pode ser menor de idade.
+3. **Conteúdo responsável:** não redistribuir provas ou questões de terceiros sem verificar direitos e condições de uso.
+4. **Confiabilidade:** seleção de questões e regra de não repetição devem ser controladas pelo sistema, com histórico verificável; IA não decide sozinha quais questões já foram usadas.
+5. **Acessibilidade e mobile-first:** interface clara, navegável por teclado e confortável em telas pequenas.
+6. **Transparência:** distinguir claramente funcionalidades prontas, demonstrações e recursos em desenvolvimento.
 
-## Desenvolvimento
+## Documentação do projeto
 
-Projeto em fase inicial. A prioridade é manter a experiência gratuita e não habilitar serviços que exijam faturamento ou cartão sem uma decisão explícita e informada do responsável pelo projeto.
+- [Escopo do MVP](docs/PRODUCT_SCOPE.md)
+- [Arquitetura técnica](docs/ARCHITECTURE.md)
+- [Plano de desenvolvimento](docs/DEVELOPMENT_PLAN.md)
+- [Privacidade e segurança](docs/PRIVACY_SECURITY.md)
+- [Política do banco de questões](docs/QUESTION_BANK_POLICY.md)
+
+## Desenvolvimento local
+
+A primeira versão é um site estático. Abra `index.html` em um navegador ou use a extensão Live Server. Não há dependências de build neste estágio.
+
+Antes de publicar, teste em celular e computador. Nunca coloque chaves privadas, tokens, senhas ou credenciais no código do navegador ou no repositório.
+
+## Hospedagem e limites gratuitos
+
+A publicação será preparada para Cloudflare Pages e os serviços auxiliares serão avaliados individualmente. Nenhum serviço que exija cartão ou ativação de faturamento será adotado como dependência. Cotas gratuitas têm limites; a aplicação deverá falhar de forma segura quando um limite for atingido.
 
 ---
-Feito para estudantes de todo o Brasil. 💙
+
+**LAYLA — feita para estudantes de todo o Brasil.** 💙
