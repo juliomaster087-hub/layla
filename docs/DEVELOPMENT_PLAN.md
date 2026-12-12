@@ -4,6 +4,9 @@
 - [x] Registrar visão, princípios e escopo inicial.
 - [x] Documentar limites de privacidade, conteúdo e custos.
 - [ ] Validar o protótipo atual em celular e desktop.
+- [x] Criar mapa pedagógico inicial para ENEM, ETEC e Institutos Federais.
+- [x] Disponibilizar consulta por trilha, disciplina e assunto.
+- [ ] Conferir e versionar os mapas com editais e matrizes oficiais vigentes.
 - [x] Criar estrutura modular sem quebrar a página existente.
 
 ## Fase 1 — Experiência de estudo
