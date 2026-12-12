@@ -1,0 +1,10 @@
+{
+  "name": "layla",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma gratuita de estudos para ENEM, ETEC e Institutos Federais",
+  "scripts": {
+    "test": "node --test"
+  }
+}
