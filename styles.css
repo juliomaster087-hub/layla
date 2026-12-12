@@ -91,3 +91,25 @@ body.light{color-scheme:light;--bg:#f4f7fc;--surface:#fff;--surface-2:#f4f7fc;--
 .past-exam-status li{font-size:10px;line-height:1.5;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:9px}
 .past-exam-disclaimer{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 2px}
 @media(max-width:600px){.past-exam-status{grid-template-columns:1fr}}
+
+
+/* Tutora inteligente */
+.tutor-chat-panel{max-width:900px;margin:14px auto 0}
+.tutor-chat-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.tutor-chat-heading h3{font:800 20px Manrope,sans-serif;margin:6px 0}
+.tutor-chat-heading p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.tutor-status{font-size:11px;line-height:1.55;padding:11px 13px;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;color:var(--muted);margin:14px 0}
+.tutor-messages{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:4px 2px 14px}
+.tutor-message{max-width:88%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.tutor-message.user{align-self:flex-end;background:var(--blue-soft);border-color:#31527c}
+.tutor-message.assistant,.tutor-message.notice{align-self:flex-start}
+.tutor-message.notice{border-color:#9a773e;background:rgba(176,126,39,.09)}
+.tutor-message strong{font-size:9px;letter-spacing:.08em;color:var(--muted)}
+.tutor-message p{font-size:12px;line-height:1.7;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tutor-form{border-top:1px solid var(--line);padding-top:15px}
+.tutor-form textarea{width:100%;resize:vertical;min-height:86px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:12px;line-height:1.6;outline:none}
+.tutor-form textarea:focus{border-color:#528ff0;box-shadow:0 0 0 3px rgba(82,143,240,.13)}
+.tutor-form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.tutor-form-actions button:disabled{opacity:.55;cursor:wait}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.tutor-chat-heading h3{font-size:17px}.tutor-message{max-width:96%}.tutor-form-actions{align-items:flex-start;flex-direction:column}.tutor-form-actions button{width:100%}}
