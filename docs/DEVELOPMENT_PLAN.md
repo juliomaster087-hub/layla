@@ -34,7 +34,9 @@
 - [ ] Comparar opções de IA com cota gratuita real e sem cartão.
 - [x] Definir fluxo e esquema inicial de ingestão de provas.
 - [x] Catalogar a prova-piloto ETEC 1SEM26 e transcrever seus 50 itens de gabarito.
-- [ ] Integrar Gemini em backend seguro e executar processamento real dos PDFs.
+- [ ] Selecionar provedor de IA compatível com os termos para uma plataforma educacional direcionada a menores; Gemini API bloqueado pelos termos atuais.
+- [ ] Implementar backend seguro somente após confirmar elegibilidade, cota gratuita e ausência de cartão/faturamento.
+- [ ] Executar processamento real dos PDFs com revisão humana.
 - [ ] Revisar classificação pedagógica, gabarito e permissões antes de uso.
 - [ ] Manter chaves no servidor, nunca no frontend.
 - [ ] Criar limites de uso e fallback sem IA.
