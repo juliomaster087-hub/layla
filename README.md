@@ -41,6 +41,7 @@ O protótipo **não** oferece ainda autenticação real, sincronização entre d
 - [Plano de desenvolvimento](docs/DEVELOPMENT_PLAN.md)
 - [Privacidade e segurança](docs/PRIVACY_SECURITY.md)
 - [Política do banco de questões](docs/QUESTION_BANK_POLICY.md)
+- [Hospedagem no Cloudflare](docs/CLOUDFLARE_DEPLOYMENT.md)
 
 ## Desenvolvimento local
 
