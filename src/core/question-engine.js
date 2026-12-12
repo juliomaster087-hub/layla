@@ -15,13 +15,14 @@ export function selectQuestions({
   if (typeof random !== "function") throw new TypeError("random precisa ser uma função.");
 
   const used = new Set(usedQuestionIds);
-  const eligible = questions.filter((question) =>
-    question &&
-    typeof question.id === "string" &&
-    question.id.length > 0 &&
-    (!exam || question.exam === exam) &&
-    !used.has(question.id)
-  );
+  const seen = new Set();
+  const eligible = questions.filter((question) => {
+    if (!question || typeof question.id !== "string" || question.id.length === 0) return false;
+    if (seen.has(question.id) || used.has(question.id)) return false;
+    if (exam && question.exam !== exam) return false;
+    seen.add(question.id);
+    return true;
+  });
 
   // Fisher–Yates: embaralhamento testável, sem depender da IA.
   const shuffled = [...eligible];
