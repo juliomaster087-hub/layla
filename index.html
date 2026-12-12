@@ -24,6 +24,7 @@
         <button class="nav-item" data-view="plano"><span class="nav-icon">▦</span> Meu plano</button>
         <button class="nav-item" data-view="simulados"><span class="nav-icon">◷</span> Simulados</button>
         <button class="nav-item" data-view="desempenho"><span class="nav-icon">↗</span> Desempenho</button>
+        <button class="nav-item" data-view="conhecimento"><span class="nav-icon">✧</span> Base de conhecimento</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><span class="help-spark">✳</span><strong>Um passo de cada vez.</strong><p>Consistência também é uma conquista.</p></div>
@@ -122,6 +123,23 @@
         </div>
 
         <div class="view-panel hidden" id="view-desempenho"><div class="section-heading"><div><h2>Meu desempenho</h2><p>Seus resultados vão ajudar a descobrir onde concentrar os próximos estudos.</p></div></div><div class="stats-grid"><article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="stat-caption">Questões respondidas</span></div><strong>—</strong><small>Aguardando seu primeiro simulado</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon green">%</span><span class="stat-caption">Taxa de acertos</span></div><strong>—</strong><small>Seu resultado aparecerá aqui</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon violet">↗</span><span class="stat-caption">Evolução</span></div><strong>—</strong><small>Compare seus simulados</small></article></div><div class="panel"><div class="empty-state"><div class="empty-illustration">↗</div><h3>Sua evolução começa com a primeira tentativa</h3><p>Depois de realizar simulados, você verá seus acertos, matérias fortes, pontos de atenção e recomendações de revisão.</p></div></div></div>
+
+        <div class="view-panel hidden" id="view-conhecimento">
+          <div class="section-heading"><div><h2>Central de Conhecimento</h2><p>Explore os conteúdos que organizam sua preparação para cada processo seletivo.</p></div><span class="date-chip">Mapa inicial</span></div>
+          <div class="panel knowledge-intro">
+            <span class="eyebrow">CONTEÚDO ORGANIZADO POR OBJETIVO</span>
+            <h3>Aprender com direção começa por saber o que estudar.</h3>
+            <p class="panel-copy">Escolha uma trilha, filtre por disciplina ou pesquise um assunto. Esta é uma estrutura pedagógica inicial; ela será conferida e refinada com os documentos oficiais de cada processo seletivo.</p>
+            <div class="knowledge-controls">
+              <div class="form-row"><label for="knowledgeExamFilter">Sua prova</label><select id="knowledgeExamFilter"><option value="ENEM">ENEM</option><option value="ETEC">ETEC</option><option value="IF">Institutos Federais</option></select></div>
+              <div class="form-row"><label for="knowledgeSubjectFilter">Disciplina</label><select id="knowledgeSubjectFilter"><option value="Todas">Todas as disciplinas</option></select></div>
+              <div class="form-row knowledge-search"><label for="knowledgeSearch">Buscar assunto</label><input id="knowledgeSearch" type="search" placeholder="Ex.: porcentagem, ecologia, interpretação..." autocomplete="off"></div>
+            </div>
+            <div class="knowledge-summary" id="knowledgeSummary" aria-live="polite"></div>
+          </div>
+          <div class="notice knowledge-source" id="knowledgeSourceNote"></div>
+          <div class="knowledge-grid" id="knowledgeTopics" aria-live="polite"></div>
+        </div>
 
         <footer class="footer"><span>LAYLA<span class="brand-dot">.</span> Educação gratuita. Oportunidades para todos.</span><nav class="legal-nav" aria-label="Informações legais"><a href="privacidade.html">Privacidade</a><a href="cookies.html">Cookies</a><a href="termos.html">Termos de uso</a></nav><span>Protótipo em desenvolvimento · 2026</span></footer>
       </section>
