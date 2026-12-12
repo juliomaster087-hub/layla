@@ -32,6 +32,10 @@
 
 ## Fase 4 — IA e análise
 - [ ] Comparar opções de IA com cota gratuita real e sem cartão.
+- [x] Definir fluxo e esquema inicial de ingestão de provas.
+- [x] Catalogar a prova-piloto ETEC 1SEM26 e transcrever seus 50 itens de gabarito.
+- [ ] Integrar Gemini em backend seguro e executar processamento real dos PDFs.
+- [ ] Revisar classificação pedagógica, gabarito e permissões antes de uso.
 - [ ] Manter chaves no servidor, nunca no frontend.
 - [ ] Criar limites de uso e fallback sem IA.
 - [ ] Testar explicações para precisão, clareza e adequação escolar.
