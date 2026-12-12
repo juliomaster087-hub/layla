@@ -4,21 +4,21 @@
 - [x] Registrar visão, princípios e escopo inicial.
 - [x] Documentar limites de privacidade, conteúdo e custos.
 - [ ] Validar o protótipo atual em celular e desktop.
-- [ ] Criar estrutura modular sem quebrar a página existente.
+- [x] Criar estrutura modular sem quebrar a página existente.
 
 ## Fase 1 — Experiência de estudo
 - [ ] Melhorar navegação e acessibilidade.
-- [ ] Criar configuração de objetivo, dias e tempo.
-- [ ] Gerar plano semanal a partir das preferências.
-- [ ] Salvar preferências localmente com indicação explícita.
+- [x] Criar configuração de objetivo, dias e tempo.
+- [x] Gerar plano semanal a partir das preferências.
+- [x] Salvar preferências localmente com indicação explícita.
 
 ## Fase 2 — Simulados
-- [ ] Definir formato e validação do banco de questões.
-- [ ] Incluir lote inicial de questões originais/autorizadas.
-- [ ] Implementar seleção e embaralhamento determinísticos.
-- [ ] Registrar IDs utilizados e impedir repetição no escopo definido.
-- [ ] Implementar tela de prova, correção, explicações e revisão.
-- [ ] Criar testes para seleção, correção e histórico.
+- [x] Definir formato e validação do banco de questões.
+- [x] Incluir lote inicial de questões originais (5 por prova no piloto).
+- [x] Implementar seleção e embaralhamento sem repetição no histórico local.
+- [x] Registrar IDs utilizados e impedir repetição no histórico local do dispositivo.
+- [x] Implementar tela de prova, correção, explicações e revisão.
+- [x] Criar testes para seleção, correção e banco inicial.
 
 ## Fase 3 — Contas e sincronização
 - [ ] Confirmar provedor sem cartão/faturamento.
