@@ -4,6 +4,7 @@ import { questionBank } from "./src/data/question-bank.js";
 import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
 import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js";
 import { officialExamSources } from "./src/data/source-catalog.js";
+import { createTutorClient } from "./src/core/ai-client.js";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -241,6 +242,52 @@ import { officialExamSources } from "./src/data/source-catalog.js";
   }
   renderPastExamCatalog();
 
+  // Tutora inteligente: interface pronta, endpoint protegido e provedor ainda aguardando ativação.
+  const tutorClient = createTutorClient();
+  const tutorForm = $("#tutorForm");
+  const tutorInput = $("#tutorInput");
+  const tutorMessages = $("#tutorMessages");
+  const tutorSend = $("#tutorSend");
+  const tutorStatus = $("#tutorStatus");
+  const tutorHistory = [];
+
+  function appendTutorMessage(role, content) {
+    const bubble = document.createElement("div");
+    bubble.className = `tutor-message ${role}`;
+    const label = document.createElement("strong");
+    label.textContent = role === "user" ? "VOCÊ" : role === "assistant" ? "LAYLA" : "AVISO";
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+    bubble.append(label, paragraph);
+    tutorMessages.append(bubble);
+    bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  tutorForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = tutorInput.value.trim();
+    if (!message || tutorSend.disabled) return;
+    const exam = $("#tutorExam").value;
+    appendTutorMessage("user", message);
+    tutorInput.value = "";
+    tutorSend.disabled = true;
+    tutorSend.textContent = "Enviando...";
+    tutorStatus.textContent = "Tentando conectar à tutora...";
+    try {
+      const result = await tutorClient.ask({ message, exam, history: tutorHistory });
+      tutorHistory.push({ role: "user", content: message }, { role: "assistant", content: result.answer });
+      appendTutorMessage("assistant", result.answer);
+      tutorStatus.textContent = "Tutora conectada.";
+    } catch (error) {
+      appendTutorMessage("notice", error.message || "A tutora está temporariamente indisponível.");
+      tutorStatus.textContent = "A conexão ainda não está ativa.";
+    } finally {
+      tutorSend.disabled = false;
+      tutorSend.innerHTML = 'Enviar pergunta <span>→</span>';
+      tutorInput.focus();
+    }
+  });
+
   const today = new Date();
   $("#todayLabel").textContent = today.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
   const storedTheme = localStorage.getItem("layla-theme");
@@ -253,7 +300,7 @@ import { officialExamSources } from "./src/data/source-catalog.js";
     $("#themeToggle").textContent = light ? "☾" : "☼";
   });
 
-  const labels = { inicio: "Visão geral", plano: "Meu plano", simulados: "Simulados", desempenho: "Desempenho", conhecimento: "Base de conhecimento" };
+  const labels = { inicio: "Visão geral", plano: "Meu plano", simulados: "Simulados", desempenho: "Desempenho", conhecimento: "Base de conhecimento", tutora: "Tutora inteligente" };
   function navigate(view) {
     Object.keys(labels).forEach((key) => $("#view-" + key).classList.toggle("hidden", key !== view));
     $$(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
