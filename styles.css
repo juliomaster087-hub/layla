@@ -55,3 +55,25 @@ body.light{color-scheme:light;--bg:#f4f7fc;--surface:#fff;--surface-2:#f4f7fc;--
 
 /* Páginas legais e links de transparência */
 .legal-shell{max-width:900px;margin:0 auto;padding:28px 20px 64px}.legal-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.legal-brand{font:800 22px Manrope,sans-serif;color:var(--text);text-decoration:none}.legal-nav{display:flex;gap:14px;flex-wrap:wrap}.legal-nav a,.legal-back{color:#80b1ff;text-decoration:none;font-size:13px}.legal-card{margin:26px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}.legal-card h1{font:800 clamp(26px,5vw,36px)/1.2 Manrope,sans-serif;margin:0 0 10px}.legal-card h2{font:700 18px Manrope;margin:28px 0 9px}.legal-card p,.legal-card li{font-size:14px;line-height:1.75;color:var(--muted)}.legal-card strong{color:var(--text)}.legal-notice{border:1px solid #8b6b32;background:rgba(176,126,39,.10);border-radius:10px;padding:14px;margin:18px 0}.legal-notice p{margin:0;color:var(--text);font-size:13px}.legal-meta{font-size:12px;color:var(--muted)}.legal-card a{color:#80b1ff}.legal-footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}.legal-list{padding-left:22px}.legal-shell body{margin:0}body.legal-body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}.legal-card code{overflow-wrap:anywhere}.legal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.legal-actions a{display:inline-block;padding:10px 14px;border-radius:9px;background:var(--surface-2);text-decoration:none}
+
+
+/* Central de Conhecimento */
+.knowledge-intro{margin-top:15px}
+.knowledge-intro h3{font:700 20px Manrope,sans-serif;margin:8px 0}
+.knowledge-controls{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;margin-top:18px}
+.knowledge-controls .form-row{margin-top:0}
+.knowledge-controls select,.knowledge-controls input{width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit;font-size:12px;outline:none}
+.knowledge-controls select:focus,.knowledge-controls input:focus{border-color:#528ff0;box-shadow:0 0 0 3px rgba(82,143,240,.13)}
+.knowledge-summary{font-size:11px;color:var(--muted);margin-top:16px}
+.knowledge-source{margin-top:14px}
+.knowledge-source p{margin:5px 0 0}
+.knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.knowledge-card{min-width:0}
+.knowledge-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.knowledge-meta span:first-child{font-size:10px;color:#8fb9f5;background:var(--blue-soft);padding:5px 8px;border-radius:7px}
+.knowledge-priority{font-size:9px;color:var(--muted)}
+.knowledge-card h3{font:700 15px/1.4 Manrope,sans-serif;margin:0 0 8px}
+.knowledge-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+.knowledge-card small{font-size:9px;color:var(--muted)}
+@media(max-width:800px){.knowledge-controls{grid-template-columns:1fr 1fr}.knowledge-search{grid-column:1/-1}}
+@media(max-width:600px){.knowledge-grid{grid-template-columns:1fr}.knowledge-controls{grid-template-columns:1fr}.knowledge-search{grid-column:auto}.knowledge-intro h3{font-size:17px}}
