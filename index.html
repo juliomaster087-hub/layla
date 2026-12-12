@@ -92,7 +92,34 @@
 
         <div class="view-panel hidden" id="view-plano"><div class="section-heading"><div><h2>Meu plano de estudos</h2><p>Uma organização inicial para manter constância sem sobrecarregar sua semana.</p></div></div><div class="panel"><div class="panel-heading"><div><span class="eyebrow">ROTINA PERSONALIZADA</span><h3>Esta é a sua semana</h3></div><span class="week-tag" id="fullPlanTag">DEMONSTRAÇÃO LOCAL</span></div><p class="panel-copy">A rotina é montada a partir da prova, dos dias e do tempo que você escolheu. Por enquanto, ela fica salva somente neste dispositivo.</p><div class="task-list" id="fullStudyPlan"><p class="micro-note">Configure seu objetivo na visão geral para gerar seu plano.</p></div><button class="text-button" data-goto="inicio">Ajustar minha rotina →</button></div></div>
 
-        <div class="view-panel hidden" id="view-simulados"><div class="section-heading"><div><h2>Simulados semanais</h2><p>Pratique com questões organizadas por prova e acompanhe sua evolução.</p></div></div><div class="panel"><div class="simulator-intro"><div class="simulator-icon">◷</div><div><span class="eyebrow">TREINO NO SEU RITMO</span><h3>Prepare-se para o dia da prova</h3><p>Na versão completa, você poderá escolher a quantidade de questões e receber um relatório por matéria, com revisão dos erros.</p></div></div><div class="form-row"><label for="questionCount">Quantidade de questões para o simulado</label><select id="questionCount"><option value="10">10 questões · rápido</option><option value="20" selected>20 questões · prática</option><option value="45">45 questões</option><option value="90">90 questões</option><option value="180">180 questões · modelo ENEM</option></select></div><div class="notice"><strong>Banco de questões em preparação</strong><p>As provas e questões só serão incluídas quando houver autorização adequada para uso. Assim, a plataforma poderá oferecer conteúdo confiável e respeitar os direitos autorais.</p></div><button class="primary-button" id="simulationInfo">Entendi <span>→</span></button><p class="micro-note" id="simulationFeedback" aria-live="polite"></p></div></div>
+        <div class="view-panel hidden" id="view-simulados">
+          <div class="section-heading"><div><h2>Simulados semanais</h2><p>Pratique com questões autorais e acompanhe sua evolução.</p></div><span class="date-chip">Banco piloto</span></div>
+          <div class="panel" id="simulatorSetup">
+            <div class="simulator-intro"><div class="simulator-icon">◷</div><div><span class="eyebrow">TREINO NO SEU RITMO</span><h3>Seu simulado começa aqui</h3><p>Escolha sua prova e responda às questões. Ao final, você recebe sua pontuação, desempenho por matéria e uma revisão comentada.</p></div></div>
+            <div class="form-row"><label for="simulationExam">Qual prova você está preparando?</label><select id="simulationExam"><option value="ENEM">ENEM</option><option value="ETEC">ETEC</option><option value="IF">Instituto Federal</option></select></div>
+            <div class="form-row"><label for="questionCount">Quantidade de questões</label><select id="questionCount"><option value="5">5 questões · simulado piloto</option></select></div>
+            <div class="notice"><strong>Banco inicial de questões autorais</strong><p>Esta primeira versão contém cinco questões originais por prova. O banco será ampliado gradualmente. As questões não são cópias de provas oficiais.</p></div>
+            <button class="primary-button" id="startSimulation" style="margin-top:16px;width:100%">Começar simulado <span>→</span></button>
+            <p class="micro-note" id="simulationFeedback" aria-live="polite">Seu histórico fica salvo neste dispositivo nesta versão de demonstração.</p>
+          </div>
+          <div class="panel hidden" id="quizPanel">
+            <div class="quiz-topline"><span class="eyebrow" id="quizExamLabel">SIMULADO</span><span class="quiz-counter" id="quizCounter">Questão 1 de 5</span></div>
+            <div class="quiz-progress"><span id="quizProgress"></span></div>
+            <div class="question-meta"><span id="questionSubject">Matemática</span><span id="questionTopic">Tema</span></div>
+            <h3 class="question-statement" id="questionStatement"></h3>
+            <div class="answer-list" id="answerList"></div>
+            <div class="quiz-actions"><button class="secondary-button" id="previousQuestion" type="button">← Anterior</button><button class="primary-button" id="nextQuestion" type="button">Próxima →</button><button class="primary-button hidden" id="finishSimulation" type="button">Finalizar simulado ✓</button></div>
+            <p class="micro-note" id="quizHint" aria-live="polite">Selecione uma alternativa para continuar.</p>
+          </div>
+          <div class="panel hidden" id="simulationResults">
+            <div class="result-header"><span class="eyebrow">SIMULADO CONCLUÍDO</span><h3>Veja como você foi!</h3><p id="resultSubtitle">Seu resultado está pronto.</p></div>
+            <div class="result-score"><strong id="resultPercentage">0%</strong><span id="resultCorrect">0 de 5 acertos</span></div>
+            <div class="result-stats"><div><strong id="resultTotal">5</strong><span>Questões</span></div><div><strong id="resultWrong">5</strong><span>Não acertadas</span></div><div><strong id="resultDuration">—</strong><span>Prova</span></div></div>
+            <div class="result-section"><h4>Desempenho por matéria</h4><div id="resultSubjects"></div></div>
+            <div class="result-section"><h4>Revisão das questões</h4><div id="resultReview"></div></div>
+            <button class="primary-button" id="backToSimulation" type="button">Voltar aos simulados <span>→</span></button>
+          </div>
+        </div>
 
         <div class="view-panel hidden" id="view-desempenho"><div class="section-heading"><div><h2>Meu desempenho</h2><p>Seus resultados vão ajudar a descobrir onde concentrar os próximos estudos.</p></div></div><div class="stats-grid"><article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="stat-caption">Questões respondidas</span></div><strong>—</strong><small>Aguardando seu primeiro simulado</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon green">%</span><span class="stat-caption">Taxa de acertos</span></div><strong>—</strong><small>Seu resultado aparecerá aqui</small></article><article class="stat-card"><div class="stat-top"><span class="stat-icon violet">↗</span><span class="stat-caption">Evolução</span></div><strong>—</strong><small>Compare seus simulados</small></article></div><div class="panel"><div class="empty-state"><div class="empty-illustration">↗</div><h3>Sua evolução começa com a primeira tentativa</h3><p>Depois de realizar simulados, você verá seus acertos, matérias fortes, pontos de atenção e recomendações de revisão.</p></div></div></div>
 
