@@ -1,12 +1,79 @@
+import { generateStudyPlan } from "./src/core/study-plan.js";
+
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const STORAGE_KEY = "layla-demo-goal";
+
   const toast = (message) => {
     const node = $("#toast");
     node.textContent = message;
     node.classList.add("show");
     window.setTimeout(() => node.classList.remove("show"), 2600);
   };
+
+  const examKey = (label) => {
+    if (label.startsWith("ETEC")) return "ETEC";
+    if (label.startsWith("Instituto")) return "IF";
+    return "ENEM";
+  };
+
+  function renderPlan(plan) {
+    const targets = [$("#taskList"), $("#fullStudyPlan")].filter(Boolean);
+    targets.forEach((target) => {
+      target.replaceChildren();
+      plan.forEach((day) => {
+        const row = document.createElement("div");
+        row.className = "task-row";
+
+        const marker = document.createElement("span");
+        marker.className = "task-check";
+        marker.textContent = "○";
+
+        const details = document.createElement("span");
+        const title = document.createElement("strong");
+        title.textContent = day.sessions.map((session) => session.subject).join(" + ");
+        const description = document.createElement("small");
+        description.textContent = day.sessions
+          .map((session) => `${session.subject}: ${session.minutes} min`)
+          .join(" · ");
+        details.append(title, description);
+
+        const dayLabel = document.createElement("span");
+        dayLabel.className = "task-day";
+        dayLabel.textContent = day.day.slice(0, 3).toUpperCase();
+
+        row.append(marker, details, dayLabel);
+        target.append(row);
+      });
+    });
+    const tag = $("#fullPlanTag");
+    if (tag) tag.textContent = "PERSONALIZADO";
+    const weekDescription = $(".week-progress span");
+    if (weekDescription) weekDescription.textContent = "Rotina criada com base nas suas preferências.";
+  }
+
+  function applyGoal(goal) {
+    const exam = goal.exam || "ENEM 2027";
+    const days = Number(goal.days || 5);
+    const minutes = Number(goal.minutes || 60);
+
+    $("#goalStat").textContent = exam;
+    $("#routineStat").textContent = `${days} dias/semana`;
+    $("#progressStat").textContent = "Plano definido";
+    $("#studyDays").value = String(days);
+    $("#studyTime").value = String(minutes);
+    $$(".exam-option").forEach((item) => {
+      item.classList.toggle("selected", item.dataset.exam === exam);
+    });
+
+    const plan = generateStudyPlan({
+      exam: examKey(exam),
+      daysPerWeek: days,
+      minutesPerDay: minutes,
+    });
+    renderPlan(plan);
+  }
 
   const today = new Date();
   $("#todayLabel").textContent = today.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
@@ -32,6 +99,7 @@
     $("#sidebar").classList.remove("open");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
   $$(".nav-item").forEach((item) => item.addEventListener("click", () => navigate(item.dataset.view)));
   $$("[data-goto]").forEach((item) => item.addEventListener("click", () => navigate(item.dataset.goto)));
   $("#menuButton").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
@@ -43,34 +111,35 @@
   }));
 
   $("#saveGoal").addEventListener("click", () => {
-    const days = $("#studyDays").value;
-    const minutes = Number($("#studyTime").value);
-    $("#goalStat").textContent = selectedExam;
-    $("#routineStat").textContent = days + (days === "7" ? " dias/semana" : " dias/semana");
-    $("#progressStat").textContent = "Plano definido";
-    $("#goalFeedback").textContent = "Preferências atualizadas neste dispositivo. A sincronização com conta será adicionada depois.";
-    toast("Seu objetivo foi atualizado!");
-    const goal = { exam: selectedExam, days: Number(days), minutes };
-    localStorage.setItem("layla-demo-goal", JSON.stringify(goal));
+    const goal = {
+      exam: selectedExam,
+      days: Number($("#studyDays").value),
+      minutes: Number($("#studyTime").value),
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(goal));
+    applyGoal(goal);
+    $("#goalFeedback").textContent = "Preferências salvas somente neste dispositivo. A conta e a sincronização ainda não estão disponíveis.";
+    toast("Sua rotina de estudos foi atualizada!");
   });
 
-  const savedGoal = localStorage.getItem("layla-demo-goal");
+  const savedGoal = localStorage.getItem(STORAGE_KEY);
   if (savedGoal) {
     try {
       const goal = JSON.parse(savedGoal);
-      selectedExam = goal.exam || selectedExam;
-      $("#goalStat").textContent = selectedExam;
-      $("#routineStat").textContent = goal.days + " dias/semana";
-      $("#progressStat").textContent = "Plano definido";
-      $("#studyDays").value = String(goal.days);
-      $("#studyTime").value = String(goal.minutes);
-      $$(".exam-option").forEach((item) => item.classList.toggle("selected", item.dataset.exam === selectedExam));
-    } catch { localStorage.removeItem("layla-demo-goal"); }
+      if (goal && typeof goal === "object") {
+        selectedExam = goal.exam || selectedExam;
+        applyGoal(goal);
+      }
+    } catch {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } else {
+    renderPlan(generateStudyPlan({ exam: "ENEM", daysPerWeek: 5, minutesPerDay: 60 }));
   }
 
   $("#simulationInfo").addEventListener("click", () => {
-    const count = $("#questionCount").value;
-    $("#simulationFeedback").textContent = count + " questões selecionadas. O simulado real será ativado quando o banco de questões estiver disponível.";
-    toast("Preferência de simulado registrada nesta demonstração.");
+    const count = Number($("#questionCount").value);
+    $("#simulationFeedback").textContent = `${count} questões selecionadas. O banco de questões e a realização de simulados ainda estão em desenvolvimento.`;
+    toast("Preferência de quantidade registrada nesta demonstração.");
   });
 })();
