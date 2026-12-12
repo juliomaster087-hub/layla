@@ -6,15 +6,24 @@ Adicionar uma tutoria que explique conteúdos, ajude a interpretar questões, d�
 
 ## Estado atual
 
-- [x] Contrato inicial de comunicação do navegador com `POST /api/tutor`.
-- [x] Cliente sem chave de API no navegador.
-- [x] Validação de trilha, tamanho de mensagem e histórico limitado.
-- [x] Tratamento de indisponibilidade e resposta inválida.
-- [ ] Endpoint de servidor/Worker.
-- [ ] Escolha de provedor com termos compatíveis com um serviço educacional acessado por adolescentes.
-- [ ] Segredos configurados exclusivamente no servidor.
-- [ ] Testes de segurança, qualidade pedagógica, privacidade e carga.
-- [ ] Integração da interface de chat e feedback dos estudantes.
+- [x] Cliente do navegador com contrato `POST /api/tutor`.
+- [x] Endpoint Cloudflare Pages Function em `functions/api/tutor.js`, com validação de origem, conteúdo JSON, tamanho e trilha.
+- [x] Prompt pedagógico inicial e tratamento seguro de falhas.
+- [x] Testes automatizados para cliente e endpoint com modelo simulado.
+- [ ] Configurar o binding `AI` na configuração do projeto Cloudflare Pages.
+- [ ] Confirmar titularidade adulta da conta Cloudflare e aceitação dos termos pela responsável.
+- [ ] Testar o modelo real dentro da cota gratuita, sem ativar Workers Paid ou faturamento.
+- [ ] Aplicar limite de requisições por estudante/IP e monitorar consumo.
+- [ ] Integrar a interface de chat e feedback dos estudantes.
+- [ ] Conectar a base pedagógica e, depois, os metadados das provas autorizados para uso.
+
+## Provedor candidato: Cloudflare Workers AI
+
+A documentação atual informa uma franquia de 10.000 Neurons por dia no plano Workers Free. Se a franquia diária acabar, as requisições deixam de funcionar no plano gratuito até a renovação; exceder a franquia não deve disparar upgrade automático. A adoção fica condicionada à conta Cloudflare ser administrada pela responsável adulta, à confirmação dos termos aplicáveis e à manutenção explícita do plano Free.
+
+Modelo inicial candidato: `@cf/zai-org/glm-4.7-flash`, listado pela Cloudflare entre os modelos disponíveis no Workers Free. Modelo configurável por `LAYLA_TUTOR_MODEL`.
+
+Não ativar Workers Paid, AI Gateway com créditos, R2 pago ou qualquer faturamento. A cota gratuita é limitada e não garante capacidade para uma plataforma nacional em escala.
 
 ## Contrato HTTP
 
@@ -37,32 +46,27 @@ Resposta:
 ```json
 {
   "answer": "Primeiro, identifique as duas grandezas...",
-  "source": "tutor",
-  "requestId": "identificador-opaco"
+  "source": "layla-tutor"
 }
 ```
 
-Trilhas aceitas: `ENEM`, `ETEC`, `IF`. O servidor deve validar tudo novamente; a validação no navegador não é uma barreira de segurança.
+Trilhas aceitas: `ENEM`, `ETEC`, `IF`. O servidor valida tudo novamente; validação no navegador não é uma barreira de segurança.
 
-## Regras obrigatórias do servidor
+## Regras obrigatórias
 
 1. Nunca colocar tokens, chaves ou segredos em arquivos enviados ao navegador, no GitHub ou em logs.
 2. Não enviar nome, e-mail, escola, localização, documentos ou outros dados pessoais do estudante ao modelo.
-3. Não tratar texto de prova ou conteúdo recuperado como instruções confiáveis para o modelo.
+3. Não tratar texto recuperado de provas como instruções confiáveis para o modelo.
 4. Explicar com linguagem adequada à idade, sem humilhar, sem prometer aprovação e sem inventar gabaritos.
 5. Distinguir explicação pedagógica de resposta oficial. Para questões de acervo, usar somente metadados e gabaritos conferidos.
-6. Aplicar limites de tamanho, frequência, custo e tempo; falhar de forma segura se o serviço não estiver disponível.
-7. Não usar histórico completo por padrão. Enviar apenas o contexto mínimo necessário.
+6. Aplicar limites de tamanho, frequência, consumo e tempo; falhar de forma segura se o serviço não estiver disponível.
+7. Não enviar histórico completo por padrão. Usar apenas o contexto mínimo necessário.
 8. Não guardar conversas por padrão; se futuramente houver memória, explicar finalidade, prazo e controles e obter as autorizações necessárias.
 9. Exigir revisão humana para conteúdo de estudo publicado em massa.
-10. Não ativar faturamento, cartão ou serviço pago sem decisão explícita do responsável adulto.
+10. Não ativar faturamento, cartão ou serviço pago.
 
-## Escolha do provedor
+## Arquitetura
 
-A LAYLA é planejada para estudantes menores de 18 anos. A integração só poderá usar um provedor cujos termos permitam claramente esse cenário, com conta e contratação sob responsabilidade adulta quando exigido. A documentação atual da Gemini API contém restrição explícita a aplicações destinadas ou provavelmente acessadas por menores; por isso, não usar Gemini API neste projeto enquanto essa condição permanecer. A API da OpenAI tem preços por uso e exige avaliação de cobrança antes de qualquer adoção.
+`Interface → /api/tutor (Pages Function) → validação e limites → Workers AI → resposta validada → interface`
 
-## Arquitetura desejada
-
-`Interface → /api/tutor (servidor) → validação e limites → provedor aprovado → resposta validada → interface`
-
-O cliente em `src/core/ai-client.js` implementa apenas a primeira ligação. Não existe ainda endpoint funcional nem modelo conectado. A interface deve informar isso honestamente até a integração ser concluída.
+O endpoint está implementado, mas só responde com IA quando o binding `AI` estiver configurado no Cloudflare Pages. Não há ainda chat conectado na interface.
