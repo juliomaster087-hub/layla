@@ -1,9 +1,12 @@
 import { generateStudyPlan } from "./src/core/study-plan.js";
+import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
+import { questionBank } from "./src/data/question-bank.js";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const STORAGE_KEY = "layla-demo-goal";
+  const HISTORY_KEY = "layla-simulation-history";
 
   const toast = (message) => {
     const node = $("#toast");
@@ -17,6 +20,19 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
     if (label.startsWith("Instituto")) return "IF";
     return "ENEM";
   };
+  const examLabel = (exam) => ({ ENEM: "ENEM", ETEC: "ETEC", IF: "Instituto Federal" })[exam] || exam;
+
+  function readHistory() {
+    try {
+      const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveHistory(history) {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  }
 
   function renderPlan(plan) {
     const targets = [$("#taskList"), $("#fullStudyPlan")].filter(Boolean);
@@ -25,24 +41,18 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
       plan.forEach((day) => {
         const row = document.createElement("div");
         row.className = "task-row";
-
         const marker = document.createElement("span");
         marker.className = "task-check";
         marker.textContent = "○";
-
         const details = document.createElement("span");
         const title = document.createElement("strong");
         title.textContent = day.sessions.map((session) => session.subject).join(" + ");
         const description = document.createElement("small");
-        description.textContent = day.sessions
-          .map((session) => `${session.subject}: ${session.minutes} min`)
-          .join(" · ");
+        description.textContent = day.sessions.map((session) => `${session.subject}: ${session.minutes} min`).join(" · ");
         details.append(title, description);
-
         const dayLabel = document.createElement("span");
         dayLabel.className = "task-day";
         dayLabel.textContent = day.day.slice(0, 3).toUpperCase();
-
         row.append(marker, details, dayLabel);
         target.append(row);
       });
@@ -57,21 +67,13 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
     const exam = goal.exam || "ENEM 2027";
     const days = Number(goal.days || 5);
     const minutes = Number(goal.minutes || 60);
-
     $("#goalStat").textContent = exam;
     $("#routineStat").textContent = `${days} dias/semana`;
-    $("#progressStat").textContent = "Plano definido";
+    $("#progressStat").textContent = readHistory().length ? `${readHistory().length} simulado(s)` : "Plano definido";
     $("#studyDays").value = String(days);
     $("#studyTime").value = String(minutes);
-    $$(".exam-option").forEach((item) => {
-      item.classList.toggle("selected", item.dataset.exam === exam);
-    });
-
-    const plan = generateStudyPlan({
-      exam: examKey(exam),
-      daysPerWeek: days,
-      minutesPerDay: minutes,
-    });
+    $$(".exam-option").forEach((item) => item.classList.toggle("selected", item.dataset.exam === exam));
+    const plan = generateStudyPlan({ exam: examKey(exam), daysPerWeek: days, minutesPerDay: minutes });
     renderPlan(plan);
   }
 
@@ -80,7 +82,6 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
   const storedTheme = localStorage.getItem("layla-theme");
   if (storedTheme === "light") document.body.classList.add("light");
   $("#themeToggle").textContent = document.body.classList.contains("light") ? "☾" : "☼";
-
   $("#themeToggle").addEventListener("click", () => {
     document.body.classList.toggle("light");
     const light = document.body.classList.contains("light");
@@ -90,16 +91,13 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
 
   const labels = { inicio: "Visão geral", plano: "Meu plano", simulados: "Simulados", desempenho: "Desempenho" };
   function navigate(view) {
-    Object.keys(labels).forEach((key) => {
-      $("#view-" + key).classList.toggle("hidden", key !== view);
-    });
+    Object.keys(labels).forEach((key) => $("#view-" + key).classList.toggle("hidden", key !== view));
     $$(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
     $("#crumb").textContent = labels[view];
     $("#pageTitle").innerHTML = view === "inicio" ? 'Seu futuro começa <span>com um passo.</span>' : labels[view];
     $("#sidebar").classList.remove("open");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
   $$(".nav-item").forEach((item) => item.addEventListener("click", () => navigate(item.dataset.view)));
   $$("[data-goto]").forEach((item) => item.addEventListener("click", () => navigate(item.dataset.goto)));
   $("#menuButton").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
@@ -109,13 +107,8 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
     selectedExam = item.dataset.exam;
     $$(".exam-option").forEach((option) => option.classList.toggle("selected", option === item));
   }));
-
   $("#saveGoal").addEventListener("click", () => {
-    const goal = {
-      exam: selectedExam,
-      days: Number($("#studyDays").value),
-      minutes: Number($("#studyTime").value),
-    };
+    const goal = { exam: selectedExam, days: Number($("#studyDays").value), minutes: Number($("#studyTime").value) };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(goal));
     applyGoal(goal);
     $("#goalFeedback").textContent = "Preferências salvas somente neste dispositivo. A conta e a sincronização ainda não estão disponíveis.";
@@ -137,9 +130,185 @@ import { generateStudyPlan } from "./src/core/study-plan.js";
     renderPlan(generateStudyPlan({ exam: "ENEM", daysPerWeek: 5, minutesPerDay: 60 }));
   }
 
-  $("#simulationInfo").addEventListener("click", () => {
-    const count = Number($("#questionCount").value);
-    $("#simulationFeedback").textContent = `${count} questões selecionadas. O banco de questões e a realização de simulados ainda estão em desenvolvimento.`;
-    toast("Preferência de quantidade registrada nesta demonstração.");
+  // Simulados: seleção determinística por histórico local, correção e revisão.
+  let currentQuestions = [];
+  let currentAnswers = {};
+  let currentIndex = 0;
+  let currentExam = "ENEM";
+
+  const setup = $("#simulatorSetup");
+  const quizPanel = $("#quizPanel");
+  const resultsPanel = $("#simulationResults");
+
+  function showSimulatorState(state) {
+    setup.classList.toggle("hidden", state !== "setup");
+    quizPanel.classList.toggle("hidden", state !== "quiz");
+    resultsPanel.classList.toggle("hidden", state !== "results");
+  }
+
+  function renderQuestion() {
+    const question = currentQuestions[currentIndex];
+    $("#quizExamLabel").textContent = `SIMULADO · ${examLabel(currentExam).toUpperCase()}`;
+    $("#quizCounter").textContent = `Questão ${currentIndex + 1} de ${currentQuestions.length}`;
+    $("#quizProgress").style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+    $("#questionSubject").textContent = question.subject;
+    $("#questionTopic").textContent = question.topic;
+    $("#questionStatement").textContent = question.statement;
+    const answerList = $("#answerList");
+    answerList.replaceChildren();
+    question.options.forEach((option, index) => {
+      const label = document.createElement("label");
+      label.className = "answer-option";
+      if (currentAnswers[question.id] === option.id) label.classList.add("selected");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "question-answer";
+      input.value = option.id;
+      input.checked = currentAnswers[question.id] === option.id;
+      const marker = document.createElement("span");
+      marker.className = "answer-letter";
+      marker.textContent = String.fromCharCode(65 + index);
+      const text = document.createElement("span");
+      text.className = "answer-text";
+      text.textContent = option.text;
+      label.append(input, marker, text);
+      label.addEventListener("click", () => {
+        currentAnswers[question.id] = option.id;
+        $$(".answer-option", answerList).forEach((node) => node.classList.remove("selected"));
+        label.classList.add("selected");
+        input.checked = true;
+        $("#quizHint").textContent = "Resposta registrada neste simulado.";
+      });
+      answerList.append(label);
+    });
+    $("#previousQuestion").disabled = currentIndex === 0;
+    $("#nextQuestion").classList.toggle("hidden", currentIndex === currentQuestions.length - 1);
+    $("#finishSimulation").classList.toggle("hidden", currentIndex !== currentQuestions.length - 1);
+    $("#quizHint").textContent = currentAnswers[question.id] ? "Resposta registrada neste simulado." : "Selecione uma alternativa para continuar.";
+  }
+
+  $("#startSimulation").addEventListener("click", () => {
+    currentExam = $("#simulationExam").value;
+    const history = readHistory();
+    const usedQuestionIds = history.filter((attempt) => attempt.exam === currentExam).flatMap((attempt) => attempt.questionIds || []);
+    const selection = selectQuestions({
+      questions: questionBank,
+      exam: currentExam,
+      count: Number($("#questionCount").value),
+      usedQuestionIds,
+    });
+    if (selection.selectedCount === 0) {
+      $("#simulationFeedback").textContent = "Você já respondeu a todas as questões disponíveis desta prova nesta versão. O banco será ampliado nas próximas atualizações.";
+      toast("Não há novas questões disponíveis por enquanto.");
+      return;
+    }
+    currentQuestions = selection.questions;
+    currentAnswers = {};
+    currentIndex = 0;
+    if (selection.exhausted) {
+      $("#quizHint").textContent = `O banco tem apenas ${selection.selectedCount} questões novas disponíveis para esta prova.`;
+    }
+    showSimulatorState("quiz");
+    renderQuestion();
+  });
+
+  $("#previousQuestion").addEventListener("click", () => {
+    if (currentIndex > 0) { currentIndex -= 1; renderQuestion(); }
+  });
+  $("#nextQuestion").addEventListener("click", () => {
+    if (currentIndex < currentQuestions.length - 1) { currentIndex += 1; renderQuestion(); }
+  });
+
+  function renderResults(result) {
+    $("#resultPercentage").textContent = `${result.percentage}%`;
+    $("#resultCorrect").textContent = `${result.correctCount} de ${result.total} acertos`;
+    $("#resultTotal").textContent = String(result.total);
+    $("#resultWrong").textContent = String(result.incorrectCount);
+    $("#resultDuration").textContent = examLabel(currentExam);
+    $("#resultSubtitle").textContent = result.percentage >= 70
+      ? "Bom trabalho! Continue praticando e revisando os detalhes."
+      : "Cada tentativa é uma oportunidade de aprender. Revise os comentários abaixo.";
+    const subjects = $("#resultSubjects");
+    subjects.replaceChildren();
+    Object.entries(result.bySubject).forEach(([name, stats]) => {
+      const row = document.createElement("div");
+      row.className = "subject-result";
+      const heading = document.createElement("div");
+      heading.className = "subject-result-heading";
+      const title = document.createElement("strong");
+      title.textContent = name;
+      const score = document.createElement("span");
+      score.textContent = `${stats.correct}/${stats.total} acertos`;
+      heading.append(title, score);
+      const track = document.createElement("div");
+      track.className = "subject-track";
+      const fill = document.createElement("span");
+      fill.style.width = `${stats.total ? (stats.correct / stats.total) * 100 : 0}%`;
+      track.append(fill);
+      row.append(heading, track);
+      subjects.append(row);
+    });
+    const review = $("#resultReview");
+    review.replaceChildren();
+    currentQuestions.forEach((question, index) => {
+      const item = result.review[index];
+      const card = document.createElement("article");
+      card.className = `review-card ${item.correct ? "is-correct" : "is-wrong"}`;
+      const heading = document.createElement("div");
+      heading.className = "review-heading";
+      const title = document.createElement("strong");
+      title.textContent = `Questão ${index + 1} · ${question.subject}`;
+      const status = document.createElement("span");
+      status.textContent = item.correct ? "Acertou" : "Revisar";
+      heading.append(title, status);
+      const statement = document.createElement("p");
+      statement.textContent = question.statement;
+      const answer = document.createElement("small");
+      const selected = question.options.find((option) => option.id === item.selectedOptionId);
+      const correct = question.options.find((option) => option.id === item.correctOptionId);
+      answer.textContent = `Sua resposta: ${selected ? selected.text : "Não respondida"} · Correta: ${correct.text}`;
+      const explanation = document.createElement("p");
+      explanation.className = "review-explanation";
+      explanation.textContent = question.explanation;
+      card.append(heading, statement, answer, explanation);
+      review.append(card);
+    });
+  }
+
+  $("#finishSimulation").addEventListener("click", () => {
+    const result = gradeAttempt({ questions: currentQuestions, answers: currentAnswers });
+    const history = readHistory();
+    history.push({
+      id: `attempt-${Date.now()}`,
+      exam: currentExam,
+      questionIds: currentQuestions.map((question) => question.id),
+      result: { total: result.total, correctCount: result.correctCount, percentage: result.percentage },
+      completedAt: new Date().toISOString(),
+    });
+    saveHistory(history);
+    renderResults(result);
+    showSimulatorState("results");
+    $("#progressStat").textContent = `${history.length} simulado(s)`;
+    updatePerformance(history);
+  });
+
+  function updatePerformance(history = readHistory()) {
+    const totalQuestions = history.reduce((sum, attempt) => sum + (attempt.result?.total || 0), 0);
+    const totalCorrect = history.reduce((sum, attempt) => sum + (attempt.result?.correctCount || 0), 0);
+    const cards = $$("#view-desempenho .stat-card");
+    if (cards.length >= 3) {
+      cards[0].querySelector("strong").textContent = String(totalQuestions);
+      cards[1].querySelector("strong").textContent = totalQuestions ? `${Math.round((totalCorrect / totalQuestions) * 100)}%` : "—";
+      cards[2].querySelector("strong").textContent = String(history.length);
+      cards[0].querySelector("small").textContent = history.length ? "Registradas neste dispositivo" : "Aguardando seu primeiro simulado";
+      cards[1].querySelector("small").textContent = totalQuestions ? `${totalCorrect} respostas corretas` : "Seu resultado aparecerá aqui";
+      cards[2].querySelector("small").textContent = "Simulados concluídos";
+    }
+  }
+  updatePerformance();
+
+  $("#backToSimulation").addEventListener("click", () => {
+    showSimulatorState("setup");
+    $("#simulationFeedback").textContent = "Seu resultado foi salvo neste dispositivo. O banco não repetirá as mesmas questões nesta versão.";
   });
 })();
