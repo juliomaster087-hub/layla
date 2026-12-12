@@ -77,3 +77,17 @@ body.light{color-scheme:light;--bg:#f4f7fc;--surface:#fff;--surface-2:#f4f7fc;--
 .knowledge-card small{font-size:9px;color:var(--muted)}
 @media(max-width:800px){.knowledge-controls{grid-template-columns:1fr 1fr}.knowledge-search{grid-column:1/-1}}
 @media(max-width:600px){.knowledge-grid{grid-template-columns:1fr}.knowledge-controls{grid-template-columns:1fr}.knowledge-search{grid-column:auto}.knowledge-intro h3{font-size:17px}}
+
+
+/* Catálogo de provas anteriores */
+.past-exams-section{margin-top:30px}
+.past-exam-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.past-exam-card{min-width:0}
+.past-exam-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.past-exam-top h3{font:700 14px/1.45 Manrope,sans-serif;margin:0}
+.past-exam-tag{font-size:9px;color:#8fb9f5;background:var(--blue-soft);padding:6px 9px;border-radius:7px;white-space:nowrap}
+.past-exam-card>p{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0}
+.past-exam-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.past-exam-status li{font-size:10px;line-height:1.5;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:9px}
+.past-exam-disclaimer{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 2px}
+@media(max-width:600px){.past-exam-status{grid-template-columns:1fr}}
