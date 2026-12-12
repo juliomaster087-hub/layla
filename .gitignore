@@ -1,0 +1,25 @@
+# Local editor / operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.firebase/
+.wrangler/
+
+# Logs
+*.log
+npm-debug.log*
