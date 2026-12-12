@@ -74,3 +74,35 @@ Pesquisa inicial realizada em 12/12/2026. Os registros também estão em `src/da
 3. Conferir os gabaritos oficiais, incluindo retificações e anulações.
 4. Verificar direitos e condições de uso antes de extrair ou republicar enunciados, imagens e textos-base.
 5. Processar apenas documentos e dados cujo tratamento esteja autorizado; manter revisão humana pendente até validação.
+
+
+## Conferência individual de documentos — atualização de 12/12/2026
+
+Foram resolvidos e conferidos links individuais de cadernos e gabaritos oficiais da ETEC:
+
+| Edição | Caderno | Gabarito | Conferência |
+|---|---|---|---|
+| ETEC 1º sem./2025 | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/20251468190/Prova.pdf | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/20251468190/Gabarito.pdf | PDF oficial aberto; 24 páginas e 50 questões |
+| ETEC 2º sem./2024 | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/20242918930/Prova.pdf | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/20242918930/Gabarito-retificado.pdf | PDF oficial aberto; gabarito retificado |
+| ETEC 1º sem./2024 | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202423718/Prova.pdf | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202423718/Gabarito.pdf | PDFs oficiais abertos; 24 páginas |
+| ETEC 2º sem./2023 | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202323718/Prova.pdf | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202323718/Gabarito.pdf | PDFs oficiais abertos; 24 páginas |
+| ETEC 1º sem./2023 | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202311698/Prova.pdf | https://fatweb.s3.amazonaws.com/vestibulinhoetec/gabarito/202311698/Gabarito.pdf | PDFs oficiais abertos; 24 páginas |
+
+Fontes IFSP identificadas:
+- 2023/1 integrado: página oficial lista Prova A (manhã), Prova B (tarde) e respectivos gabaritos finais. Os quatro PDFs foram abertos e identificados:
+  - Prova A: https://processoseletivo.ifsp.edu.br/media/public/q/qg2gziqi0vpk4k8i1byzal6k/s2/s2xkoara2al1j67cqtc0w73e.pdf
+  - Gabarito A: https://processoseletivo.ifsp.edu.br/media/public/q/qg2gziqi0vpk4k8i1byzal6k/53/535oi0mhk0846ow08oz4jj673.pdf
+  - Prova B: https://processoseletivo.ifsp.edu.br/media/public/q/qg2gziqi0vpk4k8i1byzal6k/by/by81chc5656nrcaousdrqrvwe.pdf
+  - Gabarito B: https://processoseletivo.ifsp.edu.br/media/public/q/qg2gziqi0vpk4k8i1byzal6k/ae/aenc5okfizwqbdzlhhnqezq19.pdf
+- 2024/1: arquivo oficial de documentos lista Prova A (manhã), Prova B (tarde) e gabaritos finais.
+- 2025/1: arquivo oficial de documentos do processo foi localizado; cadernos e gabaritos precisam ser individualmente capturados na próxima revisão.
+
+ENEM:
+- Páginas oficiais de 2023, 2024 e 2025 confirmam cadernos e gabaritos separados por dia, cor, aplicação regular, reaplicação/PPL e versões acessíveis. O catálogo mantém as páginas oficiais por ano como índice; ainda não foram registrados todos os links de cada caderno.
+- 2025: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025
+- 2024: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2024
+- 2023: https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2023
+
+### O que estes estados significam
+
+"Link oficial conferido" significa que o documento foi aberto ou localizado na página oficial. Não significa que o arquivo foi baixado para o repositório, extraído, classificado ou autorizado para redistribuição. Direitos de reprodução continuam como `not_verified`.
