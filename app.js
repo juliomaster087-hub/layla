@@ -1,6 +1,7 @@
 import { generateStudyPlan } from "./src/core/study-plan.js";
 import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
 import { questionBank } from "./src/data/question-bank.js";
+import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -77,6 +78,85 @@ import { questionBank } from "./src/data/question-bank.js";
     renderPlan(plan);
   }
 
+  // Central de Conhecimento: mapa pedagógico inicial, sem depender de IA.
+  const knowledgeExamFilter = $("#knowledgeExamFilter");
+  const knowledgeSubjectFilter = $("#knowledgeSubjectFilter");
+  const knowledgeSearch = $("#knowledgeSearch");
+  const knowledgeTopics = $("#knowledgeTopics");
+  const knowledgeSummary = $("#knowledgeSummary");
+  const knowledgeSourceNote = $("#knowledgeSourceNote");
+
+  function renderKnowledgeSubjects() {
+    const exam = knowledgeExamFilter.value;
+    knowledgeSubjectFilter.replaceChildren();
+    ["Todas", ...knowledgeBase[exam].subjects.map((subject) => subject.name)].forEach((name) => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name === "Todas" ? "Todas as disciplinas" : name;
+      knowledgeSubjectFilter.append(option);
+    });
+  }
+
+  function renderKnowledge() {
+    const exam = knowledgeExamFilter.value;
+    const stats = getKnowledgeStats(exam);
+    const topics = getKnowledgeTopics({
+      exam,
+      subject: knowledgeSubjectFilter.value,
+      query: knowledgeSearch.value
+    });
+    knowledgeSummary.textContent = `${topics.length} assunto(s) exibido(s) · ${stats.subjects} disciplinas · ${stats.topics} assuntos no mapa`;
+    knowledgeSourceNote.replaceChildren();
+    const noteTitle = document.createElement("strong");
+    noteTitle.textContent = "Importante sobre esta trilha";
+    const noteText = document.createElement("p");
+    noteText.textContent = knowledgeBase[exam].sourceNote;
+    knowledgeSourceNote.append(noteTitle, noteText);
+    knowledgeTopics.replaceChildren();
+
+    if (!topics.length) {
+      const empty = document.createElement("article");
+      empty.className = "panel empty-state";
+      const title = document.createElement("h3");
+      title.textContent = "Nenhum assunto encontrado";
+      const description = document.createElement("p");
+      description.textContent = "Tente outro termo ou selecione uma disciplina diferente.";
+      empty.append(title, description);
+      knowledgeTopics.append(empty);
+      return;
+    }
+
+    topics.forEach((topic) => {
+      const card = document.createElement("article");
+      card.className = "panel knowledge-card";
+      const meta = document.createElement("div");
+      meta.className = "knowledge-meta";
+      const subject = document.createElement("span");
+      subject.textContent = topic.subject;
+      const priority = document.createElement("span");
+      priority.className = "knowledge-priority";
+      priority.textContent = `Prioridade de organização: ${topic.priority}`;
+      meta.append(subject, priority);
+      const title = document.createElement("h3");
+      title.textContent = topic.title;
+      const description = document.createElement("p");
+      description.textContent = topic.description;
+      const skill = document.createElement("small");
+      skill.textContent = `Eixo: ${topic.skill}`;
+      card.append(meta, title, description, skill);
+      knowledgeTopics.append(card);
+    });
+  }
+
+  knowledgeExamFilter.addEventListener("change", () => {
+    renderKnowledgeSubjects();
+    renderKnowledge();
+  });
+  knowledgeSubjectFilter.addEventListener("change", renderKnowledge);
+  knowledgeSearch.addEventListener("input", renderKnowledge);
+  renderKnowledgeSubjects();
+  renderKnowledge();
+
   const today = new Date();
   $("#todayLabel").textContent = today.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
   const storedTheme = localStorage.getItem("layla-theme");
@@ -89,7 +169,7 @@ import { questionBank } from "./src/data/question-bank.js";
     $("#themeToggle").textContent = light ? "☾" : "☼";
   });
 
-  const labels = { inicio: "Visão geral", plano: "Meu plano", simulados: "Simulados", desempenho: "Desempenho" };
+  const labels = { inicio: "Visão geral", plano: "Meu plano", simulados: "Simulados", desempenho: "Desempenho", conhecimento: "Base de conhecimento" };
   function navigate(view) {
     Object.keys(labels).forEach((key) => $("#view-" + key).classList.toggle("hidden", key !== view));
     $$(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
