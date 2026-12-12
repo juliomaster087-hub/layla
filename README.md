@@ -41,6 +41,7 @@ O protótipo **não** oferece ainda autenticação real, sincronização entre d
 - [Plano de desenvolvimento](docs/DEVELOPMENT_PLAN.md)
 - [Privacidade e segurança](docs/PRIVACY_SECURITY.md)
 - [Política do banco de questões](docs/QUESTION_BANK_POLICY.md)
+- [Central de Conhecimento e curadoria](docs/KNOWLEDGE_BASE.md)
 - [Hospedagem no Cloudflare](docs/CLOUDFLARE_DEPLOYMENT.md)
 - [Política de Privacidade (minuta)](privacidade.html)
 - [Política de Cookies e Armazenamento Local (minuta)](cookies.html)
