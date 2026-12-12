@@ -3,6 +3,7 @@ import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
 import { questionBank } from "./src/data/question-bank.js";
 import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
 import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js";
+import { officialExamSources } from "./src/data/source-catalog.js";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -197,6 +198,26 @@ import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js
         status.append(item);
       });
       card.append(top, details, status);
+      pastExamCatalog.append(card);
+    });
+
+    const sourceHeading = document.createElement("h3");
+    sourceHeading.className = "past-source-heading";
+    sourceHeading.textContent = "Fontes oficiais em organização · 2023–2025";
+    pastExamCatalog.append(sourceHeading);
+    officialExamSources.forEach((source) => {
+      const card = document.createElement("article");
+      card.className = "panel past-exam-card";
+      const title = document.createElement("h3");
+      title.textContent = `${source.track} · ${source.year} · ${source.edition}`;
+      const detail = document.createElement("p");
+      detail.textContent = `${source.institution} · Situação: ${source.assetsStatus.replaceAll("_", " ")} · Direitos: ainda não verificados.`;
+      const link = document.createElement("a");
+      link.href = source.sourceUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Consultar fonte oficial";
+      card.append(title, detail, link);
       pastExamCatalog.append(card);
     });
   }
