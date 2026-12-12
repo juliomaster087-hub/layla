@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -90,7 +90,7 @@
           </div>
         </div>
 
-        <div class="view-panel hidden" id="view-plano"><div class="section-heading"><div><h2>Meu plano de estudos</h2><p>Uma organização inicial para manter constância sem sobrecarregar sua semana.</p></div></div><div class="panel"><div class="empty-state"><div class="empty-illustration">▦</div><h3>Seu plano personalizado está a caminho</h3><p>Escolha sua prova, seus dias e seu tempo disponível na visão geral. A LAYLA poderá então montar uma rotina ajustada ao seu objetivo.</p><button class="primary-button" data-goto="inicio">Configurar minha rotina →</button></div></div></div>
+        <div class="view-panel hidden" id="view-plano"><div class="section-heading"><div><h2>Meu plano de estudos</h2><p>Uma organização inicial para manter constância sem sobrecarregar sua semana.</p></div></div><div class="panel"><div class="panel-heading"><div><span class="eyebrow">ROTINA PERSONALIZADA</span><h3>Esta é a sua semana</h3></div><span class="week-tag" id="fullPlanTag">DEMONSTRAÇÃO LOCAL</span></div><p class="panel-copy">A rotina é montada a partir da prova, dos dias e do tempo que você escolheu. Por enquanto, ela fica salva somente neste dispositivo.</p><div class="task-list" id="fullStudyPlan"><p class="micro-note">Configure seu objetivo na visão geral para gerar seu plano.</p></div><button class="text-button" data-goto="inicio">Ajustar minha rotina →</button></div></div>
 
         <div class="view-panel hidden" id="view-simulados"><div class="section-heading"><div><h2>Simulados semanais</h2><p>Pratique com questões organizadas por prova e acompanhe sua evolução.</p></div></div><div class="panel"><div class="simulator-intro"><div class="simulator-icon">◷</div><div><span class="eyebrow">TREINO NO SEU RITMO</span><h3>Prepare-se para o dia da prova</h3><p>Na versão completa, você poderá escolher a quantidade de questões e receber um relatório por matéria, com revisão dos erros.</p></div></div><div class="form-row"><label for="questionCount">Quantidade de questões para o simulado</label><select id="questionCount"><option value="10">10 questões · rápido</option><option value="20" selected>20 questões · prática</option><option value="45">45 questões</option><option value="90">90 questões</option><option value="180">180 questões · modelo ENEM</option></select></div><div class="notice"><strong>Banco de questões em preparação</strong><p>As provas e questões só serão incluídas quando houver autorização adequada para uso. Assim, a plataforma poderá oferecer conteúdo confiável e respeitar os direitos autorais.</p></div><button class="primary-button" id="simulationInfo">Entendi <span>→</span></button><p class="micro-note" id="simulationFeedback" aria-live="polite"></p></div></div>
 
