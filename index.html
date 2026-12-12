@@ -25,6 +25,7 @@
         <button class="nav-item" data-view="simulados"><span class="nav-icon">◷</span> Simulados</button>
         <button class="nav-item" data-view="desempenho"><span class="nav-icon">↗</span> Desempenho</button>
         <button class="nav-item" data-view="conhecimento"><span class="nav-icon">✧</span> Base de conhecimento</button>
+        <button class="nav-item" data-view="tutora"><span class="nav-icon">✳</span> Tutora inteligente</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card"><span class="help-spark">✳</span><strong>Um passo de cada vez.</strong><p>Consistência também é uma conquista.</p></div>
@@ -87,7 +88,7 @@
 
           <div class="bottom-grid">
             <article class="panel sim-panel"><div class="sim-icon">◷</div><div><span class="eyebrow">TODA SEMANA</span><h3>Seu próximo simulado</h3><p>Treine no seu ritmo e descubra o que já aprendeu e o que merece mais atenção.</p><button class="secondary-button" data-goto="simulados">Conhecer os simulados <span>→</span></button></div><div class="sim-decoration">✦</div></article>
-            <article class="panel tutor-panel"><div class="tutor-icon">✳</div><div><span class="eyebrow">APRENDER SEM MEDO DE PERGUNTAR</span><h3>Uma ajuda para entender</h3><p>A área de tutoria inteligente está nos planos da LAYLA. Ela explicará conteúdos e ajudará a revisar seus erros.</p><span class="coming-soon">EM DESENVOLVIMENTO</span></div></article>
+            <article class="panel tutor-panel"><div class="tutor-icon">✳</div><div><span class="eyebrow">APRENDER SEM MEDO DE PERGUNTAR</span><h3>Uma ajuda para entender</h3><p>A área de tutoria inteligente está nos planos da LAYLA. Ela explicará conteúdos e ajudará a revisar seus erros.</p><button class="secondary-button" data-goto="tutora" type="button">Conhecer a tutora <span>→</span></button><span class="coming-soon">INTEGRAÇÃO EM ANDAMENTO</span></div></article>
           </div>
         </div>
 
@@ -144,6 +145,23 @@
             <div class="past-exam-list" id="pastExamCatalog" aria-live="polite"></div>
             <p class="past-exam-disclaimer">O catálogo é uma ferramenta de organização. Ele não disponibiliza enunciados ou alternativas. A publicação de conteúdo de terceiros depende de verificação de direitos e revisão.</p>
           </section>
+        </div>
+
+        <div class="view-panel hidden" id="view-tutora">
+          <div class="section-heading"><div><h2>Tutora inteligente</h2><p>Uma explicação de cada vez, no ritmo dos seus estudos.</p></div><span class="date-chip">Prévia de integração</span></div>
+          <div class="panel tutor-chat-panel">
+            <div class="tutor-chat-heading"><div class="tutor-icon">✳</div><div><span class="eyebrow">LAYLA · TUTORA DE ESTUDOS</span><h3>O que você quer aprender hoje?</h3><p>Faça perguntas sobre conteúdos do ENEM, ETEC ou Instituto Federal.</p></div></div>
+            <div class="tutor-status" id="tutorStatus" role="status">A estrutura está pronta. A conexão com o modelo ainda aguarda a configuração do serviço de IA.</div>
+            <div class="tutor-messages" id="tutorMessages" aria-live="polite">
+              <div class="tutor-message assistant"><strong>LAYLA</strong><p>Olá! Quando a conexão estiver ativa, vou poder explicar assuntos passo a passo, dar exemplos e ajudar você a revisar suas dúvidas.</p></div>
+            </div>
+            <form id="tutorForm" class="tutor-form">
+              <div class="form-row"><label for="tutorExam">Sua trilha de estudos</label><select id="tutorExam"><option value="ENEM">ENEM</option><option value="ETEC">ETEC</option><option value="IF">Instituto Federal</option></select></div>
+              <label class="sr-only" for="tutorInput">Digite sua dúvida</label>
+              <textarea id="tutorInput" rows="3" maxlength="4000" placeholder="Ex.: Pode me explicar regra de três com um exemplo?" required></textarea>
+              <div class="tutor-form-actions"><span class="micro-note">Não envie dados pessoais.</span><button class="primary-button" id="tutorSend" type="submit">Enviar pergunta <span>→</span></button></div>
+            </form>
+          </div>
         </div>
 
         <footer class="footer"><span>LAYLA<span class="brand-dot">.</span> Educação gratuita. Oportunidades para todos.</span><nav class="legal-nav" aria-label="Informações legais"><a href="privacidade.html">Privacidade</a><a href="cookies.html">Cookies</a><a href="termos.html">Termos de uso</a></nav><span>Protótipo em desenvolvimento · 2026</span></footer>
