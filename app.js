@@ -1,7 +1,6 @@
 import { generateStudyPlan } from "./src/core/study-plan.js";
 import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
 import { questionBank } from "./src/data/question-bank.js";
-import { officialExamBank } from "./src/data/official-exam-bank.js";
 import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
 import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js";
 import { officialExamSources } from "./src/data/source-catalog.js";
@@ -442,23 +441,33 @@ import { createTutorClient } from "./src/core/ai-client.js";
   }
 
   const simulationExamSelect = $("#simulationExam");
-  const officialVersionSelect = $("#officialVersion");
-  function updateOfficialSetup() {
-    const exam = simulationExamSelect.value;
-    officialVersionSelect.closest(".form-row").classList.toggle("hidden", exam !== "IF");
-    $("#questionCount").value = exam === "ETEC" ? "50" : "30";
+  function updateSimulationSetup() {
+    const available = questionBank.filter((question) => question.exam === simulationExamSelect.value).length;
+    $("#questionCount").innerHTML = "";
+    const option = document.createElement("option");
+    option.value = String(available);
+    option.textContent = available ? `${available} questões disponíveis` : "Nenhuma questão disponível";
+    $("#questionCount").append(option);
+    $("#startSimulation").disabled = available === 0;
+    $("#simulationFeedback").textContent = available
+      ? "Questões autorais de treino, com alternativas e correção explicada. Não são transcrições de provas oficiais."
+      : "Ainda não há questões de treino para esta prova.";
   }
-  simulationExamSelect.addEventListener("change", updateOfficialSetup);
-  updateOfficialSetup();
+  simulationExamSelect.addEventListener("change", updateSimulationSetup);
+  updateSimulationSetup();
 
   $("#startSimulation").addEventListener("click", () => {
-    currentExam = $("#simulationExam").value;
-    const version = currentExam === "ETEC" ? "1S26" : officialVersionSelect.value;
-    currentQuestions = officialExamBank
-      .filter((question) => question.exam === currentExam && question.version === version)
-      .sort((a,b) => a.sourceQuestionNumber - b.sourceQuestionNumber);
+    currentExam = simulationExamSelect.value;
+    const available = questionBank.filter((question) => question.exam === currentExam);
+    const selection = selectQuestions({
+      questions: questionBank,
+      exam: currentExam,
+      count: available.length,
+      random: () => 0.25
+    });
+    currentQuestions = selection.questions;
     if (!currentQuestions.length) {
-      $("#simulationFeedback").textContent = "Esta prova oficial ainda não está disponível.";
+      $("#simulationFeedback").textContent = "Ainda não há questões de treino para esta prova.";
       return;
     }
     currentAnswers = {};
@@ -512,16 +521,16 @@ import { createTutorClient } from "./src/core/ai-client.js";
       const heading = document.createElement("div");
       heading.className = "review-heading";
       const title = document.createElement("strong");
-      title.textContent = `Questão oficial ${question.sourceQuestionNumber} · ${question.subject}`;
+      title.textContent = `Questão ${index + 1} · ${question.subject}`;
       const status = document.createElement("span");
       status.textContent = item.correct ? "Acertou" : "Revisar";
       heading.append(title, status);
       const statement = document.createElement("p");
-      statement.textContent = `Consulte a questão ${question.sourceQuestionNumber} no caderno oficial.`;
+      statement.textContent = question.statement;
       const answer = document.createElement("small");
       const selected = question.options.find((option) => option.id === item.selectedOptionId);
       const correct = question.options.find((option) => option.id === item.correctOptionId);
-      answer.textContent = question.annulled ? `Sua resposta: ${selected ? selected.text : "Não respondida"} · Questão anulada (pontuação atribuída)` : `Sua resposta: ${selected ? selected.text : "Não respondida"} · Correta: ${correct ? correct.text : "—"}`;
+      answer.textContent = `Sua resposta: ${selected ? selected.text : "Não respondida"} · Correta: ${correct ? correct.text : "—"}`;
       const explanation = document.createElement("p");
       explanation.className = "review-explanation";
       explanation.textContent = question.explanation;
