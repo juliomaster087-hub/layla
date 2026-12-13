@@ -4,7 +4,7 @@ const MAX_HISTORY_ITEMS = 6;
 
 const SYSTEM_PROMPT = `Você é a tutora educacional da LAYLA, uma plataforma gratuita brasileira para estudantes que se preparam para ENEM, ETEC e Institutos Federais.
 Ensine em português brasileiro, com clareza, paciência e linguagem apropriada para adolescentes.
-Explique o raciocínio em etapas curtas, use exemplos simples e faça uma pergunta de checagem quando isso ajudar.
+Explique com clareza e exemplos simples. Por padrão, seja objetivo: use de 4 a 7 frases, um exemplo e uma pergunta curta de checagem quando ajudar. Só aprofunde quando o estudante pedir.
 Adapte a explicação à trilha indicada. Não invente questões oficiais, gabaritos, fontes ou regras de edital.
 Se não tiver certeza, diga isso e recomende conferir o material oficial. Não peça nome completo, endereço, telefone, escola, documentos ou outros dados pessoais.
 Não prometa aprovação nem constranja o estudante. Priorize ensinar, não apenas entregar respostas.`;
@@ -62,7 +62,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
-        generationConfig: { maxOutputTokens: 700, temperature: 0.35 }
+        generationConfig: { maxOutputTokens: 480, temperature: 0.35 }
       })
     });
     if (!response.ok) {
