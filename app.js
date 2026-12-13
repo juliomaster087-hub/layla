@@ -256,9 +256,45 @@ import { createTutorClient } from "./src/core/ai-client.js";
     bubble.className = `tutor-message ${role}`;
     const label = document.createElement("strong");
     label.textContent = role === "user" ? "VOCÊ" : role === "assistant" ? "LAYLA" : "AVISO";
-    const paragraph = document.createElement("p");
-    paragraph.textContent = content;
-    bubble.append(label, paragraph);
+    bubble.append(label);
+
+    if (role !== "assistant") {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = content;
+      bubble.append(paragraph);
+    } else {
+      const body = document.createElement("div");
+      body.className = "tutor-answer";
+      const addInline = (parent, text) => {
+        const pattern = /(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g;
+        let last = 0;
+        for (const match of text.matchAll(pattern)) {
+          parent.append(document.createTextNode(text.slice(last, match.index)));
+          const token = match[0];
+          const node = document.createElement(token.startsWith("\x60") ? "code" : token.startsWith("**") ? "strong" : "em");
+          node.textContent = token.startsWith("\x60") ? token.slice(1, -1) : token.startsWith("**") ? token.slice(2, -2) : token.slice(1, -1);
+          parent.append(node);
+          last = match.index + token.length;
+        }
+        parent.append(document.createTextNode(text.slice(last)));
+      };
+      let list = null;
+      content.split(/\\r?\\n/).forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed || /^[-*_]{3,}$/.test(trimmed)) { list = null; return; }
+        const heading = /^(#{1,3})\\s+(.+)$/.exec(trimmed);
+        const item = /^[-*]\\s+(.+)$/.exec(trimmed);
+        if (item) {
+          if (!list) { list = document.createElement("ul"); body.append(list); }
+          const li = document.createElement("li"); addInline(li, item[1]); list.append(li); return;
+        }
+        list = null;
+        const block = heading ? document.createElement(heading[1].length === 1 ? "h4" : "h5") : document.createElement("p");
+        addInline(block, heading ? heading[2] : trimmed);
+        body.append(block);
+      });
+      bubble.append(body);
+    }
     tutorMessages.append(bubble);
     bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
