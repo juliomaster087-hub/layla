@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = "@cf/zai-org/glm-4.7-flash";
+const DEFAULT_MODEL = "gemini-2.5-flash";
 const MAX_MESSAGE_LENGTH = 4000;
 const MAX_HISTORY_ITEMS = 6;
 
@@ -21,7 +21,7 @@ function validHistory(history) {
   return history.slice(-MAX_HISTORY_ITEMS).flatMap((item) => {
     if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") return [];
     const content = item.content.trim().slice(0, 1800);
-    return content ? [{ role: item.role, content }] : [];
+    return content ? [{ role: item.role === "assistant" ? "model" : "user", parts: [{ text: content }] }] : [];
   });
 }
 
@@ -46,30 +46,44 @@ export async function onRequestPost({ request, env }) {
   if (!message) return json({ error: "Escreva uma pergunta." }, 400);
   if (message.length > MAX_MESSAGE_LENGTH) return json({ error: "Pergunta muito longa." }, 413);
   if (!["ENEM", "ETEC", "IF"].includes(exam)) return json({ error: "Trilha inválida." }, 400);
-  if (!env.AI || typeof env.AI.run !== "function") {
-    return json({ error: "Tutoria ainda não configurada." }, 503);
+  if (typeof env.GEMINI_API_KEY !== "string" || !env.GEMINI_API_KEY.trim()) {
+    return json({ error: "A conexão segura com a tutora ainda não foi configurada." }, 503);
   }
 
   const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 160) : "";
   const history = validHistory(body.history);
-  const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
-    { role: "system", content: `Trilha atual: ${exam}. Assunto informado: ${topic || "não especificado"}.` },
+  const contents = [
     ...history,
-    { role: "user", content: message }
+    { role: "user", parts: [{ text: `Trilha atual: ${exam}. Assunto informado: ${topic || "não especificado"}.\n\nPergunta do estudante: ${message}` }] }
   ];
 
   try {
-    const result = await env.AI.run(env.LAYLA_TUTOR_MODEL || DEFAULT_MODEL, {
-      messages,
-      max_tokens: 700,
-      temperature: 0.35
+    const model = typeof env.LAYLA_GEMINI_MODEL === "string" && /^[a-zA-Z0-9._-]{1,80}$/.test(env.LAYLA_GEMINI_MODEL)
+      ? env.LAYLA_GEMINI_MODEL
+      : DEFAULT_MODEL;
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": env.GEMINI_API_KEY
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents,
+        generationConfig: { maxOutputTokens: 700, temperature: 0.35 }
+      })
     });
-    const answer = result?.choices?.[0]?.message?.content || result?.response;
-    if (typeof answer !== "string" || !answer.trim()) {
-      return json({ error: "O modelo não retornou uma resposta válida." }, 502);
+    if (!response.ok) {
+      return json({ error: "A tutoria está temporariamente indisponível." }, 503);
     }
-    return json({ answer: answer.trim(), source: "layla-tutor" });
+    const result = await response.json();
+    const answer = result?.candidates?.[0]?.content?.parts
+      ?.map((part) => typeof part.text === "string" ? part.text : "")
+      .filter(Boolean)
+      .join("\n")
+      .trim();
+    if (!answer) return json({ error: "O modelo não retornou uma resposta válida." }, 502);
+    return json({ answer, source: "layla-tutor" });
   } catch {
     return json({ error: "A tutoria está temporariamente indisponível." }, 503);
   }
