@@ -20,21 +20,10 @@ export function createTutorClient({
   }
 
   return {
-    async ask({
-      message,
-      exam = "ENEM",
-      topic = "",
-      history = []
-    } = {}) {
-      if (typeof message !== "string" || !message.trim()) {
-        throw new TypeError("Escreva uma pergunta antes de enviar.");
-      }
-      if (message.length > MAX_MESSAGE_LENGTH) {
-        throw new RangeError("Sua pergunta passou do limite de tamanho.");
-      }
-      if (!["ENEM", "ETEC", "IF"].includes(exam)) {
-        throw new TypeError("Trilha de estudos inválida.");
-      }
+    async ask({ message, exam = "ENEM", topic = "", history = [] } = {}) {
+      if (typeof message !== "string" || !message.trim()) throw new TypeError("Escreva uma pergunta antes de enviar.");
+      if (message.length > MAX_MESSAGE_LENGTH) throw new RangeError("Sua pergunta passou do limite de tamanho.");
+      if (!["ENEM", "ETEC", "IF"].includes(exam)) throw new TypeError("Trilha de estudos inválida.");
 
       const response = await fetchImpl(endpoint, {
         method: "POST",
@@ -48,14 +37,16 @@ export function createTutorClient({
         })
       });
 
-      if (response.status === 503) {
-        throw new Error("A tutoria inteligente ainda não está conectada. Tente novamente quando a integração estiver disponível.");
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("O servidor da tutora retornou uma resposta inválida. Tente novamente.");
       }
       if (!response.ok) {
-        throw new Error("Não foi possível obter uma resposta agora. Tente novamente.");
+        const safeMessage = typeof data?.error === "string" ? data.error : "";
+        throw new Error(safeMessage || `Não foi possível obter uma resposta (HTTP ${response.status}).`);
       }
-
-      const data = await response.json();
       if (!data || typeof data.answer !== "string" || !data.answer.trim()) {
         throw new Error("A resposta recebida não está em um formato válido.");
       }
