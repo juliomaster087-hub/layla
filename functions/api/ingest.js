@@ -4,6 +4,11 @@ const ALLOWED_HOSTS = new Set([
   "www.gov.br",
   "vestibulinho.etec.sp.gov.br",
   "fatweb.s3.amazonaws.com",
+  "bkpsitecpsnew.blob.core.windows.net",
+  "download.inep.gov.br",
+  "riep.inep.gov.br",
+  "concurso2.fundacaocefetminas.org.br",
+  "concurso30.fundacaocefetminas.org.br",
   "processoseletivo.ifsp.edu.br",
   "www.ifsp.edu.br",
   "ifsp.edu.br"
@@ -166,10 +171,15 @@ export async function onRequestPost({ request, env }) {
       question.extractionConfidence <= 1
     ).map(question => ({ ...question, reviewStatus: "pending_review", sourceId }));
 
+    if (!env.LAYLA_DB) return json({ error: "Banco de questões não está conectado." }, 503);
+    const statements = questions.map(question => env.LAYLA_DB.prepare(`INSERT INTO questions (source_id, question_number, source_page, statement, options_json, subject, topic, skill, difficulty, answer_key, explanation, extraction_confidence, review_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(source_id, question_number) DO UPDATE SET source_page=excluded.source_page, statement=excluded.statement, options_json=excluded.options_json, subject=excluded.subject, topic=excluded.topic, skill=excluded.skill, difficulty=excluded.difficulty, answer_key=excluded.answer_key, explanation=excluded.explanation, extraction_confidence=excluded.extraction_confidence, review_status=excluded.review_status`).bind(sourceId, question.questionNumber, question.sourcePage, question.statement, JSON.stringify(question.options), question.subject, question.topic, question.skill, question.difficulty, question.answerKey, question.explanation || "", question.extractionConfidence, "pending_review"));
+    for (let i = 0; i < statements.length; i += 40) await env.LAYLA_DB.batch(statements.slice(i, i + 40));
+    await env.LAYLA_DB.prepare(`INSERT INTO ingestion_jobs (source_id, status, extracted_count, pdf_url, processed_at, error) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, NULL) ON CONFLICT(source_id) DO UPDATE SET status=excluded.status, extracted_count=excluded.extracted_count, pdf_url=excluded.pdf_url, processed_at=CURRENT_TIMESTAMP, error=NULL`).bind(sourceId, "processed_pending_review", questions.length, url.toString()).run();
+
     return json({
       sourceId,
       processed: true,
-      persisted: false,
+      persisted: true,
       pdfBytes: bytes.length,
       extractedCount: questions.length,
       questions,
@@ -178,4 +188,20 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ error: "Falha temporária ao baixar ou processar o documento. Nenhum resultado foi gravado." }, 503);
   }
+}
+
+
+// Endpoint temporário de disparo por URL com token de alta entropia. Remover após a carga inicial.
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const token = url.searchParams.get("token");
+  const sourceId = url.searchParams.get("sourceId");
+  const pdfUrl = url.searchParams.get("pdfUrl");
+  if (!token || token !== env.LAYLA_INGEST_TOKEN) return json({ error: "Acesso não autorizado." }, 401);
+  const postRequest = new Request(request.url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+    body: JSON.stringify({ sourceId, pdfUrl })
+  });
+  return onRequestPost({ request: postRequest, env });
 }
