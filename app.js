@@ -401,12 +401,6 @@ import { createTutorClient } from "./src/core/ai-client.js";
     $("#questionSubject").textContent = question.subject;
     $("#questionTopic").textContent = question.topic;
     $("#questionStatement").textContent = question.statement;
-    const sourceLink = $("#officialExamSourceLink");
-    if (sourceLink) {
-      sourceLink.href = question.sourceUrl || "#";
-      sourceLink.classList.toggle("hidden", !question.sourceUrl);
-      sourceLink.textContent = question.sourceUrl ? `Abrir caderno oficial · questão ${question.sourceQuestionNumber}` : "";
-    }
     const answerList = $("#answerList");
     answerList.replaceChildren();
     question.options.forEach((option, index) => {
