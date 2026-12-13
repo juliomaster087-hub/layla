@@ -7,23 +7,33 @@ Adicionar uma tutoria que explique conteúdos, ajude a interpretar questões, d�
 ## Estado atual
 
 - [x] Cliente do navegador com contrato `POST /api/tutor`.
-- [x] Endpoint Cloudflare Pages Function em `functions/api/tutor.js`, com validação de origem, conteúdo JSON, tamanho e trilha.
+- [x] Endpoint Cloudflare Pages Function com validação de origem, conteúdo JSON, tamanho e trilha.
+- [x] Integração server-side com Gemini usando a API REST `generateContent`.
+- [x] Chave lida exclusivamente do segredo `GEMINI_API_KEY`; nunca enviada ao navegador.
 - [x] Prompt pedagógico inicial e tratamento seguro de falhas.
-- [x] Testes automatizados para cliente e endpoint com modelo simulado.
-- [ ] Configurar o binding `AI` na configuração do projeto Cloudflare Pages.
-- [ ] Confirmar titularidade adulta da conta Cloudflare e aceitação dos termos pela responsável.
-- [ ] Testar o modelo real dentro da cota gratuita, sem ativar Workers Paid ou faturamento.
+- [ ] Cadastrar `GEMINI_API_KEY` como segredo criptografado no ambiente Production e Preview do Cloudflare Pages.
+- [ ] Confirmar o modelo disponível e autorizado no projeto Google; o padrão inicial é `gemini-2.5-flash`, configurável por `LAYLA_GEMINI_MODEL`.
+- [ ] Testar uma pergunta educacional real e conferir consumo/quota no projeto Google.
 - [ ] Aplicar limite de requisições por estudante/IP e monitorar consumo.
-- [ ] Integrar a interface de chat e feedback dos estudantes.
-- [ ] Conectar a base pedagógica e, depois, os metadados das provas autorizados para uso.
+- [ ] Integrar a base pedagógica e, depois, metadados de provas autorizados para uso.
 
-## Provedor candidato: Cloudflare Workers AI
+## Provedor
 
-A documentação atual informa uma franquia de 10.000 Neurons por dia no plano Workers Free. Se a franquia diária acabar, as requisições deixam de funcionar no plano gratuito até a renovação; exceder a franquia não deve disparar upgrade automático. A adoção fica condicionada à conta Cloudflare ser administrada pela responsável adulta, à confirmação dos termos aplicáveis e à manutenção explícita do plano Free.
+Provedor definido pelo projeto: **Google Gemini API**. O uso está condicionado à autorização formal do Google que a responsável pelo projeto informou ter obtido para os três escopos: uso da API pela LAYLA, público que inclui menores de 18 anos e processamento de materiais educacionais nesse contexto. A autorização deve permanecer válida e cobrir o modelo, projeto e modalidade efetivamente usados.
 
-Modelo inicial candidato: `@cf/zai-org/glm-4.7-flash`, listado pela Cloudflare entre os modelos disponíveis no Workers Free. Modelo configurável por `LAYLA_TUTOR_MODEL`.
+O padrão de modelo no código é `gemini-2.5-flash`; ele pode ser substituído por `LAYLA_GEMINI_MODEL` depois de confirmar disponibilidade e cobertura na autorização.
 
-Não ativar Workers Paid, AI Gateway com créditos, R2 pago ou qualquer faturamento. A cota gratuita é limitada e não garante capacidade para uma plataforma nacional em escala.
+## Configuração segura
+
+No Cloudflare Dashboard:
+1. Abra **Workers & Pages** e selecione o projeto **layla**.
+2. Vá a **Settings → Variables and Secrets**.
+3. Adicione `GEMINI_API_KEY` como **Secret / Encrypt**, não como variável pública.
+4. Configure o segredo nos ambientes Production e Preview conforme necessário.
+5. Opcionalmente, adicione `LAYLA_GEMINI_MODEL` como variável de texto não secreta.
+6. Faça um novo deploy para que as alterações estejam disponíveis.
+
+Não enviar a chave pelo chat, não incluí-la no GitHub, não colocá-la no código do navegador e não registrá-la em logs. A chave deve ser gerenciada pela pessoa adulta responsável pela conta Google/Cloudflare.
 
 ## Contrato HTTP
 
@@ -50,7 +60,7 @@ Resposta:
 }
 ```
 
-Trilhas aceitas: `ENEM`, `ETEC`, `IF`. O servidor valida tudo novamente; validação no navegador não é uma barreira de segurança.
+Trilhas aceitas: `ENEM`, `ETEC`, `IF`. O servidor valida tudo novamente. O histórico é limitado e convertido para os papéis aceitos pela Gemini.
 
 ## Regras obrigatórias
 
@@ -63,10 +73,10 @@ Trilhas aceitas: `ENEM`, `ETEC`, `IF`. O servidor valida tudo novamente; valida�
 7. Não enviar histórico completo por padrão. Usar apenas o contexto mínimo necessário.
 8. Não guardar conversas por padrão; se futuramente houver memória, explicar finalidade, prazo e controles e obter as autorizações necessárias.
 9. Exigir revisão humana para conteúdo de estudo publicado em massa.
-10. Não ativar faturamento, cartão ou serviço pago.
+10. Não ativar faturamento ou recursos pagos sem aprovação expressa da responsável adulta.
 
 ## Arquitetura
 
-`Interface → /api/tutor (Pages Function) → validação e limites → Workers AI → resposta validada → interface`
+`Interface → /api/tutor (Pages Function) → validação → Gemini API → resposta validada → interface`
 
-O endpoint está implementado, mas só responde com IA quando o binding `AI` estiver configurado no Cloudflare Pages. Não há ainda chat conectado na interface.
+O endpoint está implementado, mas a IA só responde depois de cadastrar `GEMINI_API_KEY` como segredo no Cloudflare e confirmar que o projeto Google está configurado com o modelo escolhido.
