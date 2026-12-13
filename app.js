@@ -266,7 +266,7 @@ import { createTutorClient } from "./src/core/ai-client.js";
       const body = document.createElement("div");
       body.className = "tutor-answer";
       const addInline = (parent, text) => {
-        const pattern = /(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g;
+        const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/g;
         let last = 0;
         for (const match of text.matchAll(pattern)) {
           parent.append(document.createTextNode(text.slice(last, match.index)));
@@ -279,11 +279,11 @@ import { createTutorClient } from "./src/core/ai-client.js";
         parent.append(document.createTextNode(text.slice(last)));
       };
       let list = null;
-      content.split(/\\r?\\n/).forEach((line) => {
+      content.split(/\r?\n/).forEach((line) => {
         const trimmed = line.trim();
         if (!trimmed || /^[-*_]{3,}$/.test(trimmed)) { list = null; return; }
-        const heading = /^(#{1,3})\\s+(.+)$/.exec(trimmed);
-        const item = /^[-*]\\s+(.+)$/.exec(trimmed);
+        const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+        const item = /^[-*]\s+(.+)$/.exec(trimmed);
         if (item) {
           if (!list) { list = document.createElement("ul"); body.append(list); }
           const li = document.createElement("li"); addInline(li, item[1]); list.append(li); return;
