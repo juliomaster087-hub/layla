@@ -53,7 +53,7 @@ export function gradeAttempt({ questions, answers }) {
   const byTopic = {};
   const reviewed = questions.map((question) => {
     const answer = answers[question.id] ?? null;
-    const correct = answer !== null && answer === question.correctOptionId;
+    const correct = question.annulled === true || (answer !== null && answer === question.correctOptionId);
     const subject = question.subject || "Geral";
     const topic = question.topic || "Não informado";
 
