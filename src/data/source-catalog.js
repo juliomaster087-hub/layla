@@ -23,11 +23,11 @@ export const officialExamSources = [
     rightsStatus:"authorized_scope_user_confirmed"
   },
 
-  { id:"etec-2025-1", track:"ETEC", institution:"Centro Paula Souza", year:2025, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2025", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/12/A-VESTIBULINHO-1SEM24.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/12/A-GABARITO-VESTIBULINHO-1SEM24.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_50_questions_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
+  { id:"etec-2025-1", track:"ETEC", institution:"Centro Paula Souza", year:2025, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2025", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/12/A-CADERNO-VESTIBULINHO.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/12/A-GABARITO-VESTIBULINHO.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_50_questions_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
   { id:"etec-2025-2", track:"ETEC", institution:"Centro Paula Souza", year:2025, edition:"2º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2025", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2025/07/vestibulinho-2025-2sem-prova.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2025/07/vestibulinho-2025-2sem-gabarito.pdf", sourceStatus:"official_files_found", assetsStatus:"exam_and_key_links_found", rightsStatus:"authorized_scope_user_confirmed" },
-  { id:"etec-2024-1", track:"ETEC", institution:"Centro Paula Souza", year:2024, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2024", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/12/A-CADERNO-VESTIBULINHO.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/12/A-GABARITO-VESTIBULINHO.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
+  { id:"etec-2024-1", track:"ETEC", institution:"Centro Paula Souza", year:2024, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2024", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/12/A-VESTIBULINHO-1SEM24.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/12/A-GABARITO-VESTIBULINHO-1SEM24.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
   { id:"etec-2024-2", track:"ETEC", institution:"Centro Paula Souza", year:2024, edition:"2º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2024", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/06/A-VESTIBULINHO-2%C2%A7-SEMESTRE-2024.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2024/06/GABARITO-RETIFICADO-VESTIBULINHO-2o-SEMESTRE-2024.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_corrected_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
-  { id:"etec-2023-1", track:"ETEC", institution:"Centro Paula Souza", year:2023, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2023", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/12/A-VESTIBULINHO-1SEM24.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/12/A-GABARITO-VESTIBULINHO-1SEM24.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
+  { id:"etec-2023-1", track:"ETEC", institution:"Centro Paula Souza", year:2023, edition:"1º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2023", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/12/CADERNO-VESTIBULINHO-1SEM23.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/12/Gabarito-CADERNO-VESTIBULINHO-1SEM23.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
   { id:"etec-2023-2", track:"ETEC", institution:"Centro Paula Souza", year:2023, edition:"2º semestre — Ensino Técnico", sourceUrl:"https://vestibulinho.etec.sp.gov.br/provas-gabaritos/detalhe.asp?q=2023", examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/06/CADERNO-VESTIBULINHO-2SEM2023.pdf", answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/06/GABARITO-VESTIBULINHO-2SEM2023.pdf", sourceStatus:"official_files_verified", assetsStatus:"exam_and_key_links_verified_24_pages", rightsStatus:"authorized_scope_user_confirmed" },
 
   { id:"ifsp-2025-1", track:"IFSP", institution:"Instituto Federal de São Paulo", year:2025, edition:"1º semestre — integrado, concomitante e subsequente", sourceUrl:"https://processoseletivo.ifsp.edu.br/cursos-tecnicos-2025-1/todos-documentos/", answerKeyAUrl:"https://processoseletivo.ifsp.edu.br/media/public/8/8qgf9tz1lbiv2axxso73djdss/9q/9q0ijty2sm074vi52c4fm9x5v.pdf", answerKeyBUrl:"https://processoseletivo.ifsp.edu.br/media/public/8/8qgf9tz1lbiv2axxso73djdss/1o/1oc87bmngzeohlirpaw7ubne4.pdf", sourceStatus:"official_final_keys_verified", assetsStatus:"final_answer_keys_A_B_direct_links_verified_exam_PDF_links_pending", rightsStatus:"authorized_scope_user_confirmed" },
@@ -138,6 +138,26 @@ export const officialExamSources = [
     sourceUrl:"https://www.ifsp.edu.br/pseja/90-processos-seletivos/467-cursos-tecnicos",
     sourceStatus:"official_portal_verified", assetsStatus:"no_exam_application_in_curriculum_analysis_period",
     rightsStatus:"not_applicable_no_exam_pdf"
+  },
+
+
+  {
+    id:"etec-2022-2", track:"ETEC", institution:"Centro Paula Souza", year:2022,
+    edition:"2º semestre — Ensino Técnico",
+    sourceUrl:"https://www.cps.sp.gov.br/etec/vestibulinho/",
+    examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/07/prova_vestibulinho_2_sem_2022.pdf",
+    answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/07/gabarito_vestibulinho_2_sem_2022.pdf",
+    sourceStatus:"official_files_verified", assetsStatus:"official_booklet_and_key_verified_24_pages",
+    rightsStatus:"authorized_scope_user_confirmed"
+  },
+  {
+    id:"etec-2020-1", track:"ETEC", institution:"Centro Paula Souza", year:2020,
+    edition:"1º semestre — Ensino Técnico",
+    sourceUrl:"https://www.cps.sp.gov.br/etec/vestibulinho/",
+    examUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2019/12/caderno-prova-vestibulinho-1sem-2020.pdf",
+    answerKeyUrl:"https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2023/03/gab-vestibulinho-1o-sem-2020-retificado.pdf",
+    sourceStatus:"official_files_verified", assetsStatus:"official_booklet_and_corrected_key_verified",
+    rightsStatus:"authorized_scope_user_confirmed"
   },
 
 ];
