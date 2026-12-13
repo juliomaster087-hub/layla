@@ -1,6 +1,7 @@
 import { generateStudyPlan } from "./src/core/study-plan.js";
 import { selectQuestions, gradeAttempt } from "./src/core/question-engine.js";
 import { questionBank } from "./src/data/question-bank.js";
+import { officialExamBank } from "./src/data/official-exam-bank.js";
 import { getKnowledgeTopics, knowledgeBase, getKnowledgeStats } from "./src/core/knowledge-base.js";
 import { listPastExams, getPastExamStats } from "./src/core/past-exam-catalog.js";
 import { officialExamSources } from "./src/data/source-catalog.js";
@@ -401,6 +402,12 @@ import { createTutorClient } from "./src/core/ai-client.js";
     $("#questionSubject").textContent = question.subject;
     $("#questionTopic").textContent = question.topic;
     $("#questionStatement").textContent = question.statement;
+    const sourceLink = $("#officialExamSourceLink");
+    if (sourceLink) {
+      sourceLink.href = question.sourceUrl || "#";
+      sourceLink.classList.toggle("hidden", !question.sourceUrl);
+      sourceLink.textContent = question.sourceUrl ? `Abrir caderno oficial · questão ${question.sourceQuestionNumber}` : "";
+    }
     const answerList = $("#answerList");
     answerList.replaceChildren();
     question.options.forEach((option, index) => {
@@ -434,27 +441,28 @@ import { createTutorClient } from "./src/core/ai-client.js";
     $("#quizHint").textContent = currentAnswers[question.id] ? "Resposta registrada neste simulado." : "Selecione uma alternativa para continuar.";
   }
 
+  const simulationExamSelect = $("#simulationExam");
+  const officialVersionSelect = $("#officialVersion");
+  function updateOfficialSetup() {
+    const exam = simulationExamSelect.value;
+    officialVersionSelect.closest(".form-row").classList.toggle("hidden", exam !== "IF");
+    $("#questionCount").value = exam === "ETEC" ? "50" : "30";
+  }
+  simulationExamSelect.addEventListener("change", updateOfficialSetup);
+  updateOfficialSetup();
+
   $("#startSimulation").addEventListener("click", () => {
     currentExam = $("#simulationExam").value;
-    const history = readHistory();
-    const usedQuestionIds = history.filter((attempt) => attempt.exam === currentExam).flatMap((attempt) => attempt.questionIds || []);
-    const selection = selectQuestions({
-      questions: questionBank,
-      exam: currentExam,
-      count: Number($("#questionCount").value),
-      usedQuestionIds,
-    });
-    if (selection.selectedCount === 0) {
-      $("#simulationFeedback").textContent = "Você já respondeu a todas as questões disponíveis desta prova nesta versão. O banco será ampliado nas próximas atualizações.";
-      toast("Não há novas questões disponíveis por enquanto.");
+    const version = currentExam === "ETEC" ? "1S26" : officialVersionSelect.value;
+    currentQuestions = officialExamBank
+      .filter((question) => question.exam === currentExam && question.version === version)
+      .sort((a,b) => a.sourceQuestionNumber - b.sourceQuestionNumber);
+    if (!currentQuestions.length) {
+      $("#simulationFeedback").textContent = "Esta prova oficial ainda não está disponível.";
       return;
     }
-    currentQuestions = selection.questions;
     currentAnswers = {};
     currentIndex = 0;
-    if (selection.exhausted) {
-      $("#quizHint").textContent = `O banco tem apenas ${selection.selectedCount} questões novas disponíveis para esta prova.`;
-    }
     showSimulatorState("quiz");
     renderQuestion();
   });
@@ -504,16 +512,16 @@ import { createTutorClient } from "./src/core/ai-client.js";
       const heading = document.createElement("div");
       heading.className = "review-heading";
       const title = document.createElement("strong");
-      title.textContent = `Questão ${index + 1} · ${question.subject}`;
+      title.textContent = `Questão oficial ${question.sourceQuestionNumber} · ${question.subject}`;
       const status = document.createElement("span");
       status.textContent = item.correct ? "Acertou" : "Revisar";
       heading.append(title, status);
       const statement = document.createElement("p");
-      statement.textContent = question.statement;
+      statement.textContent = `Consulte a questão ${question.sourceQuestionNumber} no caderno oficial.`;
       const answer = document.createElement("small");
       const selected = question.options.find((option) => option.id === item.selectedOptionId);
       const correct = question.options.find((option) => option.id === item.correctOptionId);
-      answer.textContent = `Sua resposta: ${selected ? selected.text : "Não respondida"} · Correta: ${correct.text}`;
+      answer.textContent = question.annulled ? `Sua resposta: ${selected ? selected.text : "Não respondida"} · Questão anulada (pontuação atribuída)` : `Sua resposta: ${selected ? selected.text : "Não respondida"} · Correta: ${correct ? correct.text : "—"}`;
       const explanation = document.createElement("p");
       explanation.className = "review-explanation";
       explanation.textContent = question.explanation;
