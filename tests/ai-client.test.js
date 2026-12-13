@@ -46,7 +46,7 @@ test("reports a clear message when the server is not configured", async () => {
   const client = createTutorClient({
     fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) })
   });
-  await assert.rejects(client.ask({ message: "Me explique frações." }), /ainda não está conectada/);
+  await assert.rejects(client.ask({ message: "Me explique frações." }), /HTTP 503/);
 });
 
 test("rejects malformed successful responses", async () => {
