@@ -190,18 +190,3 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-
-// Endpoint temporário de disparo por URL com token de alta entropia. Remover após a carga inicial.
-export async function onRequestGet({ request, env }) {
-  const url = new URL(request.url);
-  const token = url.searchParams.get("token");
-  const sourceId = url.searchParams.get("sourceId");
-  const pdfUrl = url.searchParams.get("pdfUrl");
-  if (!token || token !== env.LAYLA_INGEST_TOKEN) return json({ error: "Acesso não autorizado." }, 401);
-  const postRequest = new Request(request.url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-    body: JSON.stringify({ sourceId, pdfUrl })
-  });
-  return onRequestPost({ request: postRequest, env });
-}
