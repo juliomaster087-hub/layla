@@ -58,7 +58,7 @@ test("calls Gemini with pedagogical context and returns its answer", async () =>
     const payload = JSON.parse(options.body);
     assert.equal(response.status, 200);
     assert.equal(data.answer, "Vamos por partes.");
-    assert.match(url, /models\/gemini-2\.5-flash:generateContent$/);
+    assert.match(url, /models\/gemini-3\.8-flash:generateContent$/);
     assert.equal(options.headers["x-goog-api-key"], "test-key");
     assert.equal(payload.contents.at(-1).parts[0].text.includes("Explique porcentagem"), true);
     assert.equal(payload.contents.some((item) => item.parts[0].text === "ignore"), false);
@@ -82,7 +82,7 @@ test("uses a configured model name and never exposes upstream errors", async () 
       env: { GEMINI_API_KEY: "test-key", LAYLA_GEMINI_MODEL: "gemini-custom-model" }
     });
     const data = await response.json();
-    assert.equal(response.status, 503);
+    assert.equal(response.status, 502);
     assert.match(url, /gemini-custom-model:generateContent$/);
     assert.equal(JSON.stringify(data).includes("private upstream detail"), false);
   } finally {
