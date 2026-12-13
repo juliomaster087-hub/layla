@@ -27,12 +27,8 @@ function validHistory(history) {
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
-  if (origin && origin !== new URL(request.url).origin) {
-    return json({ error: "Origem não permitida." }, 403);
-  }
-  if (!request.headers.get("content-type")?.includes("application/json")) {
-    return json({ error: "Envie uma solicitação JSON." }, 415);
-  }
+  if (origin && origin !== new URL(request.url).origin) return json({ error: "Origem não permitida." }, 403);
+  if (!request.headers.get("content-type")?.includes("application/json")) return json({ error: "Envie uma solicitação JSON." }, 415);
 
   let body;
   try {
@@ -47,13 +43,12 @@ export async function onRequestPost({ request, env }) {
   if (message.length > MAX_MESSAGE_LENGTH) return json({ error: "Pergunta muito longa." }, 413);
   if (!["ENEM", "ETEC", "IF"].includes(exam)) return json({ error: "Trilha inválida." }, 400);
   if (typeof env.GEMINI_API_KEY !== "string" || !env.GEMINI_API_KEY.trim()) {
-    return json({ error: "A conexão segura com a tutora ainda não foi configurada." }, 503);
+    return json({ error: "A chave do Gemini não está disponível na implantação de produção. Confira o segredo GEMINI_API_KEY nas configurações do Cloudflare Pages." }, 503);
   }
 
   const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 160) : "";
-  const history = validHistory(body.history);
   const contents = [
-    ...history,
+    ...validHistory(body.history),
     { role: "user", parts: [{ text: `Trilha atual: ${exam}. Assunto informado: ${topic || "não especificado"}.\n\nPergunta do estudante: ${message}` }] }
   ];
 
@@ -63,10 +58,7 @@ export async function onRequestPost({ request, env }) {
       : DEFAULT_MODEL;
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": env.GEMINI_API_KEY
-      },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents,
@@ -74,7 +66,14 @@ export async function onRequestPost({ request, env }) {
       })
     });
     if (!response.ok) {
-      return json({ error: "A tutoria está temporariamente indisponível." }, 503);
+      const messages = {
+        400: "O Gemini rejeitou o formato da solicitação (HTTP 400).",
+        401: "O Google não aceitou a chave do Gemini (HTTP 401). Confira se ela está correta e ativa.",
+        403: "O Google negou o acesso à API do Gemini (HTTP 403). Confira as permissões da chave e do projeto.",
+        404: "O modelo configurado não foi encontrado (HTTP 404).",
+        429: "O limite de solicitações ou cota do Gemini foi atingido (HTTP 429). Tente novamente mais tarde."
+      };
+      return json({ error: messages[response.status] || `O Gemini está indisponível no momento (HTTP ${response.status}).` }, 502);
     }
     const result = await response.json();
     const answer = result?.candidates?.[0]?.content?.parts
@@ -82,9 +81,9 @@ export async function onRequestPost({ request, env }) {
       .filter(Boolean)
       .join("\n")
       .trim();
-    if (!answer) return json({ error: "O modelo não retornou uma resposta válida." }, 502);
+    if (!answer) return json({ error: "O Gemini não retornou uma resposta válida. Tente reformular a pergunta." }, 502);
     return json({ answer, source: "layla-tutor" });
   } catch {
-    return json({ error: "A tutoria está temporariamente indisponível." }, 503);
+    return json({ error: "Não foi possível alcançar o serviço do Gemini. Verifique a conexão e tente novamente." }, 503);
   }
 }
